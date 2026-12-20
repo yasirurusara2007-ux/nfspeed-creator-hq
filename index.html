@@ -8,6 +8,8 @@
   <title>NFSpeed Creator HQ</title>
   <meta name="theme-color" content="#050b16">
   <meta name="description" content="NFSpeed Creator HQ - Personal YouTube Creator Control System">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
 
   <!-- CSS CONNECTION -->
   <link rel="stylesheet" href="style.css">
@@ -535,6 +537,11 @@
 
 <!-- JAVASCRIPT CONNECTION -->
 <script src="script.js" defer></script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => console.warn("Offline setup unavailable:", error)));
+}
+</script>
 
 </body>
 </html>
