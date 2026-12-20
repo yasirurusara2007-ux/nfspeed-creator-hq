@@ -1034,3 +1034,29 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* NFSPEED RACING COCKPIT — VISUAL UPGRADE */
+:root{--bg:#03060c;--panel:rgba(9,17,29,.94);--panel-light:#101c2d;--blue:#147cff;--cyan:#28e7ff;--red:#ff4057;--green:#36f2ad;--text:#f4f8ff;--muted:#8b9bb2;--border:rgba(52,166,255,.24);--glow:0 0 28px rgba(20,124,255,.15)}
+body{background:radial-gradient(ellipse at 50% -15%,rgba(0,118,255,.22),transparent 48%),radial-gradient(ellipse at 100% 45%,rgba(255,55,83,.075),transparent 36%),linear-gradient(180deg,#050a13 0%,#02050a 65%,#050a12 100%);background-attachment:fixed}
+body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0 39px,rgba(40,231,255,.055) 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(40,231,255,.045) 40px);mask-image:linear-gradient(to bottom,#000,transparent 88%)}
+.app{max-width:1240px}.topbar{position:relative;border-bottom:1px solid rgba(40,231,255,.3);background:linear-gradient(90deg,rgba(5,13,24,.92),rgba(10,25,43,.65),rgba(5,13,24,.92));padding:0 12px}
+.topbar:after{content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--red),transparent)}
+.brand-icon{border-radius:10px 3px;background:linear-gradient(145deg,#087bff,#071321 72%);border-color:rgba(40,231,255,.9);box-shadow:0 0 24px rgba(0,145,255,.35),inset 0 0 15px rgba(40,231,255,.12)}
+.welcome-section{padding-top:20px}.welcome-section h1{text-shadow:0 0 24px rgba(20,124,255,.25);letter-spacing:.5px}
+.core-panel,.performance-monitor,.mission-panel,.hq-panel,.data-panel,.goal-panel{position:relative;isolation:isolate;overflow:hidden;backdrop-filter:blur(12px)}
+.core-panel{border-color:rgba(40,231,255,.35);background:linear-gradient(135deg,rgba(9,31,54,.96),rgba(4,10,19,.97) 60%);box-shadow:0 16px 45px rgba(0,0,0,.32),0 0 32px rgba(0,136,255,.13)}
+.core-panel:before,.performance-monitor:before,.mission-panel:before{content:'';position:absolute;top:0;left:18px;width:76px;height:2px;background:linear-gradient(90deg,var(--cyan),transparent);box-shadow:0 0 14px var(--cyan);pointer-events:none}
+.core-ring{border-color:var(--cyan);box-shadow:0 0 18px rgba(40,231,255,.5),inset 0 0 22px rgba(40,231,255,.18)}
+.performance-monitor{border-color:rgba(40,130,255,.3);background:linear-gradient(145deg,rgba(12,27,46,.96),rgba(4,10,19,.97))}
+.stat-card{border-radius:10px 3px;background:linear-gradient(145deg,rgba(17,37,61,.92),rgba(7,15,27,.96));border-color:rgba(61,153,255,.22)}
+.mission-panel{border-color:rgba(255,64,87,.28);background:linear-gradient(135deg,rgba(35,15,27,.72),rgba(7,15,27,.96) 48%)}
+.content-menu-card{border-radius:12px 3px;background:linear-gradient(145deg,#122944,#07111e)}.content-menu-card:active,.hq-button:active{transform:scale(.98)}
+.hq-panel,.data-panel,.goal-panel{border-radius:12px 4px;background:linear-gradient(145deg,rgba(13,29,48,.98),rgba(5,11,20,.98))}
+.hq-input,.hq-select,.hq-textarea{border-color:rgba(62,140,214,.34);background:rgba(3,10,18,.94)}.hq-button{border-radius:8px 3px;letter-spacing:.45px;box-shadow:0 5px 18px rgba(0,103,255,.14)}
+.record-card{border-radius:10px 3px;background:linear-gradient(110deg,rgba(17,35,57,.92),rgba(7,15,26,.95))}.goal-stage{border-radius:10px 3px}.goal-stage.active{border-color:var(--cyan);background:linear-gradient(110deg,rgba(0,133,255,.14),rgba(8,20,34,.96))}
+.bottom-nav{border-top-color:rgba(40,231,255,.3);background:rgba(3,8,15,.97);box-shadow:0 -10px 35px rgba(0,0,0,.28)}.nav-item.active{color:var(--cyan)}
+.ai-floating-button{border-radius:17px 5px;background:linear-gradient(145deg,#087cff,#061629)}.ai-command-panel{border-radius:15px 4px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(min-width:700px){.core-panel{min-height:260px}.performance-monitor,.mission-panel{padding:24px}}
+@media(max-width:420px){.core-ring{width:168px;height:168px}}
