@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NFSpeed Creator HQ</title>
+  <meta name="theme-color" content="#050b16">
+  <meta name="description" content="NFSpeed Creator HQ - Personal YouTube Creator Control System">
+
+  <!-- CSS CONNECTION -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">N</div>
+      <div class="brand-text">
+        <h2>NFSPEED</h2>
+        <span>CREATOR HQ</span>
+      </div>
+    </div>
+
+    <div class="system-status">
+      <span class="status-dot"></span>
+      SYSTEM ONLINE
+    </div>
+  </header>
+
+  <!-- =================================
+       HOME HQ
+  ================================== -->
+  <main class="page active" id="homePage">
+
+    <section class="welcome-section" id="home">
+      <p class="welcome-label">CREATOR DASHBOARD</p>
+      <h1>WELCOME BACK, YASI</h1>
+      <p class="welcome-subtitle">
+        Your journey. Your edits. Your speed.
+      </p>
+    </section>
+
+    <!-- CENTRAL CORE -->
+    <section class="core-panel">
+      <div class="core-ring">
+        <div class="core-inner">
+          <img
+            src="https://i.postimg.cc/CMX7gMzP/554909d5ad8a9f9c0796b7ff9f62bb45.jpg"
+            class="core-image"
+            alt="NFSpeed BMW"
+          />
+        </div>
+      </div>
+
+      <div class="core-info">
+        <h2>NFSPEED | YR</h2>
+        <p>PERSONAL CREATOR CONTROL SYSTEM</p>
+      </div>
+    </section>
+
+    <!-- PERFORMANCE HUB -->
+    <section class="performance-monitor" id="data">
+
+      <div class="section-heading">
+        <div>
+          <p class="section-tag">CHANNEL OVERVIEW</p>
+          <h2>PERFORMANCE HUB</h2>
+        </div>
+
+        <span class="live-indicator">
+          <span class="status-dot"></span>
+          LIVE
+        </span>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <span class="stat-icon">◉</span>
+          <p class="stat-title">TOTAL VIEWS</p>
+          <h3 id="totalViews">0</h3>
+          <span class="stat-description">Channel views</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">♡</span>
+          <p class="stat-title">TOTAL LIKES</p>
+          <h3 id="totalLikes">0</h3>
+          <span class="stat-description">Audience engagement</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">♙</span>
+          <p class="stat-title">SUBSCRIBERS</p>
+          <h3 id="totalSubs">0</h3>
+          <span class="stat-description">Channel community</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">▶</span>
+          <p class="stat-title">VIDEOS</p>
+          <h3 id="totalVideos">0</h3>
+          <span class="stat-description">Published content</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CREATOR MISSION -->
+    <section class="mission-panel" id="goals">
+
+      <div class="mission-header">
+        <div>
+          <p class="section-tag">CURRENT OBJECTIVE</p>
+          <h2>CREATOR MISSION</h2>
+        </div>
+        <span class="mission-icon">✦</span>
+      </div>
+
+      <div class="mission-content">
+        <h3>BUILD. IMPROVE. GROW.</h3>
+        <p>
+          Improve your editing skills, create better car edits,
+          stay consistent and build NFSpeed into something bigger.
+        </p>
+      </div>
+
+      <div class="mission-footer">
+        <span>MISSION STATUS</span>
+        <span class="mission-status">IN PROGRESS</span>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =================================
+       CONTENT HQ
+  ================================== -->
+  <main class="page" id="contentPage">
+
+    <section class="welcome-section">
+      <p class="welcome-label">NFSPEED PRODUCTION CENTER</p>
+      <h1>CONTENT HQ</h1>
+      <p class="welcome-subtitle">PLAN. CREATE. PUBLISH.</p>
+    </section>
+
+    <section class="performance-monitor">
+
+      <div class="section-heading">
+        <div>
+          <p class="section-tag">PRODUCTION STATUS</p>
+          <h2>CONTENT OVERVIEW</h2>
+        </div>
+
+        <span class="live-indicator">
+          <span class="status-dot"></span>
+          ACTIVE
+        </span>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <span class="stat-icon">💡</span>
+          <p class="stat-title">IDEAS</p>
+          <h3 id="ideaCount">0</h3>
+          <span class="stat-description">Saved ideas</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">🎬</span>
+          <p class="stat-title">IN PRODUCTION</p>
+          <h3 id="productionCount">0</h3>
+          <span class="stat-description">Active projects</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">🚀</span>
+          <p class="stat-title">PUBLISHED</p>
+          <h3 id="publishedCount">0</h3>
+          <span class="stat-description">Uploaded videos</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="mission-panel">
+
+      <div class="mission-header">
+        <div>
+          <p class="section-tag">YOUR WORKSPACE</p>
+          <h2>CONTENT MANAGEMENT</h2>
+        </div>
+        <span class="mission-icon">✦</span>
+      </div>
+
+      <div class="content-menu">
+
+        <button class="content-menu-card" id="ideasButton">
+          <span class="menu-icon">💡</span>
+          <strong>IDEAS BANK</strong>
+          <small>Save future car-edit ideas</small>
+        </button>
+
+        <button class="content-menu-card" id="plannerButton">
+          <span class="menu-icon">🎬</span>
+          <strong>VIDEO PLANNER</strong>
+          <small>Manage editing progress</small>
+        </button>
+
+        <button class="content-menu-card" id="scheduleButton">
+          <span class="menu-icon">📅</span>
+          <strong>UPLOAD SCHEDULE</strong>
+          <small>Organise upcoming uploads</small>
+        </button>
+
+        <button class="content-menu-card" id="publishedButton">
+          <span class="menu-icon">▶</span>
+          <strong>PUBLISHED VIDEOS</strong>
+          <small>Manage uploaded Shorts</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="mission-panel" id="contentWorkspace">
+      <div class="section-heading">
+        <div>
+          <p class="section-tag">WORKSPACE</p>
+          <h2>SELECT A MODULE</h2>
+        </div>
+      </div>
+
+      <div class="workspace-empty">
+        <span>⚡</span>
+        <p>Choose a module above to open your creator workspace.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================
+       DATA HQ
+  ================================== -->
+  <main class="page" id="dataPage">
+
+    <section class="welcome-section">
+      <p class="welcome-label">CHANNEL INTELLIGENCE CENTER</p>
+      <h1>DATA HQ</h1>
+      <p class="welcome-subtitle">MEASURE. ANALYSE. IMPROVE.</p>
+    </section>
+
+    <section class="performance-monitor">
+
+      <div class="section-heading">
+        <div>
+          <p class="section-tag">ANALYTICS CENTER</p>
+          <h2>CHANNEL PERFORMANCE</h2>
+        </div>
+
+        <span class="live-indicator">
+          <span class="status-dot"></span>
+          MANUAL DATA
+        </span>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <span class="stat-icon">◉</span>
+          <p class="stat-title">TOTAL VIEWS</p>
+          <h3 id="dataViews">0</h3>
+          <span class="stat-description">Channel reach</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">♡</span>
+          <p class="stat-title">TOTAL LIKES</p>
+          <h3 id="dataLikes">0</h3>
+          <span class="stat-description">Audience engagement</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">♙</span>
+          <p class="stat-title">SUBSCRIBERS</p>
+          <h3 id="dataSubs">0</h3>
+          <span class="stat-description">Community growth</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">▶</span>
+          <p class="stat-title">PUBLISHED VIDEOS</p>
+          <h3 id="dataVideos">0</h3>
+          <span class="stat-description">Content library</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="mission-panel">
+      <p class="section-tag">DATA CONTROL</p>
+      <h2>CHANNEL DATA MANAGER</h2>
+      <p>Update your channel statistics and maintain your performance records.</p>
+      <div id="dataEditor"></div>
+    </section>
+
+    <section class="mission-panel">
+      <p class="section-tag">PERFORMANCE REPORTS</p>
+      <h2>GROWTH ANALYSIS</h2>
+      <p>Discover which videos perform best and understand your channel's development.</p>
+      <div id="growthAnalysis">
+        <div class="workspace-empty">
+          <span>📊</span>
+          <p>Your growth analysis will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mission-panel">
+      <p class="section-tag">REPORT CENTER</p>
+      <h2>WEEKLY & MONTHLY REPORTS</h2>
+      <div id="reportCenter">
+        <div class="workspace-empty">
+          <span>📈</span>
+          <p>Your performance reports will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================
+       GOALS HQ
+  ================================== -->
+  <main class="page" id="goalsPage">
+
+    <section class="welcome-section">
+      <p class="welcome-label">CREATOR DEVELOPMENT CENTER</p>
+      <h1>GOALS HQ</h1>
+      <p class="welcome-subtitle">DREAM BIG. WORK HARD. KEEP MOVING.</p>
+    </section>
+
+    <section class="mission-panel">
+
+      <div class="mission-header">
+        <div>
+          <p class="section-tag">MAIN CHALLENGE</p>
+          <h2>100 DAY CHALLENGE</h2>
+        </div>
+        <span class="mission-icon">✦</span>
+      </div>
+
+      <div class="mission-content">
+        <h3>THE NFSPEED JOURNEY</h3>
+        <p>
+          100 days of learning, improving and growing.
+          Every stage takes you closer to your goal.
+        </p>
+      </div>
+
+      <div id="challengeOverview">
+        <p class="section-tag">CHALLENGE PROGRESS</p>
+        <h2 id="challengeDay">DAY 1 / 100</h2>
+
+        <div class="goal-progress">
+          <div class="goal-progress-fill" id="challengeProgress"></div>
+        </div>
+
+        <p id="challengeProgressText">0% completed</p>
+      </div>
+
+    </section>
+
+    <section class="performance-monitor">
+
+      <div class="section-heading">
+        <div>
+          <p class="section-tag">YOUR JOURNEY</p>
+          <h2>FIVE STAGES</h2>
+        </div>
+      </div>
+
+      <div class="goal-stage" id="stage1">
+        <h3>🌱 NEWBORN</h3>
+        <p>DAYS 1–15</p>
+        <p>5K–10K VIEWS · +5 SUBS</p>
+        <div class="goal-progress"><div class="goal-progress-fill"></div></div>
+      </div>
+
+      <div class="goal-stage" id="stage2">
+        <h3>💪 KEEP PUSHING</h3>
+        <p>DAYS 16–30</p>
+        <p>50K+ VIEWS · +50 SUBS</p>
+        <div class="goal-progress"><div class="goal-progress-fill"></div></div>
+      </div>
+
+      <div class="goal-stage" id="stage3">
+        <h3>🌅 BEGINNING OF A NEW ERA</h3>
+        <p>DAYS 31–50</p>
+        <p>200K VIEWS · +250 SUBS</p>
+        <div class="goal-progress"><div class="goal-progress-fill"></div></div>
+      </div>
+
+      <div class="goal-stage" id="stage4">
+        <h3>⚡ NEW ERA</h3>
+        <p>DAYS 51–80</p>
+        <p>500K VIEWS · +500 SUBS</p>
+        <div class="goal-progress"><div class="goal-progress-fill"></div></div>
+      </div>
+
+      <div class="goal-stage" id="stage5">
+        <h3>👑 LAST DANCE</h3>
+        <p>DAYS 81–100</p>
+        <p>1M VIEWS · +1,000 SUBS</p>
+        <div class="goal-progress"><div class="goal-progress-fill"></div></div>
+      </div>
+
+    </section>
+
+    <section class="mission-panel">
+      <p class="section-tag">DAILY ATTENDANCE</p>
+      <h2>CHALLENGE CHECK-IN</h2>
+      <p>
+        Every day matters. Uploading isn't the only way
+        to make progress. Rest, editing and learning count too.
+      </p>
+      <div id="dailyCheckIn"></div>
+    </section>
+
+    <section class="mission-panel">
+      <p class="section-tag">SKILL DEVELOPMENT</p>
+      <h2>EDITOR PROGRESSION</h2>
+      <p>Improve beat synchronization, transitions, effects and video quality.</p>
+      <div id="skillDevelopment"></div>
+    </section>
+
+    <section class="mission-panel">
+      <p class="section-tag">CREATOR MILESTONES</p>
+      <h2>ACHIEVEMENTS</h2>
+      <div id="achievementCenter">
+        <div class="workspace-empty">
+          <span>🏆</span>
+          <p>Your future milestones and achievements will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================
+       AI COMMAND CENTER
+  ================================== -->
+  <section class="ai-command-panel" id="aiCommandPanel" hidden>
+
+    <div class="mission-header">
+      <div>
+        <p class="section-tag">NFSPEED INTELLIGENCE</p>
+        <h2>AI COMMAND CENTER</h2>
+      </div>
+
+      <button type="button" class="ai-close-button" id="closeAI" aria-label="Close AI Command Center">✕</button>
+    </div>
+
+    <div class="ai-mode-selector">
+      <button type="button" class="ai-mode active" data-mode="assistant">ASSISTANT MODE</button>
+      <button type="button" class="ai-mode" data-mode="agent">AGENT MODE</button>
+    </div>
+
+    <div class="ai-status">
+      <span class="status-dot"></span>
+      <span id="aiStatusText">AI CONNECTION NOT CONFIGURED</span>
+    </div>
+
+    <div class="ai-chat-area" id="aiChatArea">
+      <div class="workspace-empty">
+        <span>🤖</span>
+        <p>
+          Welcome to NFSpeed Intelligence.
+          Your AI assistant interface is ready for future connection.
+        </p>
+      </div>
+    </div>
+
+    <div class="ai-input-area">
+      <input type="text" id="aiInput" placeholder="Ask your creator assistant..." autocomplete="off">
+      <button type="button" id="aiSendButton" class="hq-button">SEND</button>
+    </div>
+
+    <p class="ai-disclaimer">AI features require a secure API connection.</p>
+
+  </section>
+
+  <!-- AI FLOATING BUTTON -->
+  <button type="button" class="ai-floating-button" id="openAI" aria-label="Open AI Command Center">
+    <span>✦</span>
+    <small>AI</small>
+  </button>
+
+  <!-- =================================
+       BOTTOM NAVIGATION
+  ================================== -->
+  <nav class="bottom-nav">
+
+    <a href="#homePage" class="nav-item active" data-page="homePage">
+      <span class="nav-icon">⌂</span>
+      <span>HOME</span>
+    </a>
+
+    <a href="#contentPage" class="nav-item" data-page="contentPage">
+      <span class="nav-icon">▣</span>
+      <span>CONTENT</span>
+    </a>
+
+    <a href="#dataPage" class="nav-item" data-page="dataPage">
+      <span class="nav-icon">▥</span>
+      <span>DATA</span>
+    </a>
+
+    <a href="#goalsPage" class="nav-item" data-page="goalsPage">
+      <span class="nav-icon">◎</span>
+      <span>GOALS</span>
+    </a>
+
+  </nav>
+
+</div>
+
+<!-- JAVASCRIPT CONNECTION -->
+<script src="script.js" defer></script>
+
+</body>
+</html>
