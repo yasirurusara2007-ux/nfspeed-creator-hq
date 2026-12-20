@@ -588,6 +588,7 @@ function editIdea(id) {
         <button class="hq-button full" type="submit">
           UPDATE IDEA
         </button>
+        <button class="hq-button secondary full" type="button" data-action="cancel-idea">CANCEL</button>
 
       </form>
 
@@ -781,6 +782,7 @@ function editProduction(id) {
         <button class="hq-button full" type="submit">
           SAVE PROGRESS
         </button>
+        <button class="hq-button secondary full" type="button" data-action="cancel-production">CANCEL</button>
 
       </form>
 
@@ -1209,6 +1211,7 @@ function editPublished(id) {
         <button class="hq-button full" type="submit">
           SAVE PERFORMANCE
         </button>
+        <button class="hq-button secondary full" type="button" data-action="cancel-published">CANCEL</button>
 
       </form>
 
@@ -1752,6 +1755,7 @@ function editCheckin(day) {
         </button>
 
         ${button("DELETE CHECK-IN", `delete-checkin:${day}`, "danger")}
+        <button class="hq-button secondary full" type="button" data-action="cancel-checkin">CANCEL</button>
 
       </form>
 
@@ -2190,6 +2194,19 @@ document.addEventListener("click", event => {
 
     case "edit-idea":
       editIdea(id);
+      break;
+
+    case "cancel-idea":
+      renderContentWorkspace("ideas");
+      break;
+    case "cancel-production":
+      renderContentWorkspace("production");
+      break;
+    case "cancel-published":
+      renderContentWorkspace("published");
+      break;
+    case "cancel-checkin":
+      renderGoals();
       break;
 
     case "move-idea":
