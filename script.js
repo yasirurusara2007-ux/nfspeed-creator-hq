@@ -2306,6 +2306,54 @@ document.addEventListener("click", event => {
 
 });
 
+
+/* =========================
+   COCKPIT APPEARANCE CONTROLS
+========================= */
+function initializeCockpitControls() {
+  const themeButtons = $(".cockpit-theme-button");
+  const gridToggle = $("#cockpitGridToggle");
+  let settings = { theme: "blue", grid: true };
+
+  try {
+    settings = { ...settings, ...JSON.parse(localStorage.getItem("nfspeed_cockpit_settings") || "{}") };
+  } catch (error) {
+    console.warn("Cockpit settings could not be loaded:", error);
+  }
+
+  function applyCockpitSettings() {
+    document.body.dataset.cockpitTheme = settings.theme;
+    document.body.classList.toggle("cockpit-clean", !settings.grid);
+    themeButtons.forEach(button => {
+      const active = button.dataset.cockpitTheme === settings.theme;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    if (gridToggle) gridToggle.checked = settings.grid;
+    try {
+      localStorage.setItem("nfspeed_cockpit_settings", JSON.stringify(settings));
+    } catch (error) {
+      console.warn("Cockpit settings could not be saved:", error);
+    }
+  }
+
+  themeButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      settings.theme = button.dataset.cockpitTheme;
+      applyCockpitSettings();
+    });
+  });
+
+  if (gridToggle) {
+    gridToggle.addEventListener("change", () => {
+      settings.grid = gridToggle.checked;
+      applyCockpitSettings();
+    });
+  }
+
+  applyCockpitSettings();
+}
+
 /* =========================
    17. STARTUP
 ========================= */
@@ -2319,6 +2367,8 @@ function initializeCreatorHQ() {
   initializeContentButtons();
 
   initializeAI();
+
+  initializeCockpitControls();
 
   renderHomeStats();
 
