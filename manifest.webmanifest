@@ -1,0 +1,19 @@
+{
+  "name": "NFSpeed Creator HQ",
+  "short_name": "NFSpeed HQ",
+  "description": "Personal creator control system for NFSpeed | YR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#03060c",
+  "theme_color": "#050b16",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
