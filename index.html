@@ -369,6 +369,56 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
  .nfs-door-trim{height:48%;width:13%}
 }
 
+
+/* REAL CAR PHOTO CORRECTION — NFSpeed Startup v2.1 */
+.nfs-bumper-scene{background:#000}
+.nfs-bumper-shadow{display:none!important}
+.nfs-bumper-body{
+  width:min(100vw,70vh,620px)!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:2787 / 3858;
+  transform:none!important;
+  filter:drop-shadow(0 24px 30px #000)!important;
+  background-image:url("https://images.pexels.com/photos/3581833/pexels-photo-3581833.jpeg?auto=compress&cs=tinysrgb&w=1920");
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size:100% 100%;
+  transition:filter .65s ease,background-image .65s ease;
+}
+.nfs-bumper-body > :not(.nfs-mounted-plate){display:none!important}
+.nfs-bumper-scene.lights-on .nfs-bumper-body{
+  filter:brightness(1.16) contrast(1.12) saturate(.88) drop-shadow(0 24px 30px #000)!important;
+}
+.nfs-bumper-scene.lights-on .nfs-bumper-body:after{
+  content:"";position:absolute;left:-12%;right:-12%;top:45%;height:8%;
+  background:linear-gradient(90deg,transparent 0%,#dff8ff16 12%,transparent 30% 70%,#dff8ff16 88%,transparent 100%);
+  filter:blur(15px);pointer-events:none;
+}
+.nfs-bumper-scene.plate-only .nfs-bumper-body{
+  background-image:none!important;
+  filter:none!important;
+  aspect-ratio:auto;
+  width:min(72vw,350px)!important;
+  height:100px!important;
+}
+.nfs-bumper-scene.plate-only .nfs-bumper-body:before{
+  content:"";position:absolute;left:-5%;right:-5%;top:30%;height:52%;
+  border-radius:10px 10px 24px 24px;
+  background:linear-gradient(180deg,#101317 0%,#030405 70%,#000 100%);
+  box-shadow:0 16px 28px #000,inset 0 5px 10px #ffffff0a;
+}
+.nfs-mounted-plate{top:56%!important;width:min(66vw,330px)!important;min-width:220px;height:65px!important;z-index:2}
+.nfs-bumper-scene.plate-only .nfs-mounted-plate{top:56%!important}
+@media(min-width:651px){
+  .nfs-bumper-body{width:min(70vh,620px)!important}
+  .nfs-mounted-plate{width:min(28vw,350px)!important}
+}
+@media(max-width:650px){
+  .nfs-bumper-body{width:min(100vw,70vh)!important}
+  .nfs-mounted-plate{top:56%!important;width:min(66vw,330px)!important}
+}
+
 </style>
 </head>
 <body>
