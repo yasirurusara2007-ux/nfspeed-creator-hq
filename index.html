@@ -93,6 +93,12 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
 .nfs-startup-glow{position:absolute;width:min(78vw,650px);height:min(78vw,650px);border-radius:50%;background:radial-gradient(circle,#087fc52a,transparent 67%);filter:blur(12px);animation:nfsGlow 3s ease-in-out infinite alternate}
 @keyframes nfsGlow{to{transform:scale(1.18);opacity:.55}}
 .nfs-startup-content{position:relative;z-index:2;width:min(92vw,620px);text-align:center;padding:30px 18px}
+/* Keep the welcome panel and ignition control above every animated layer */
+#nfs-startup .nfs-startup-content{position:relative;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;visibility:visible;opacity:1}
+#nfs-startup #nfs-engine-start{position:relative;z-index:40;display:inline-flex;align-items:center;justify-content:center;min-height:54px;min-width:220px;margin:0 auto;visibility:visible;opacity:1;cursor:pointer;pointer-events:auto}
+#nfs-startup .nfs-race-scene{z-index:1}
+#nfs-startup .nfs-startup-glow,#nfs-startup .nfs-light{z-index:2;pointer-events:none}
+
 .nfs-startup-kicker{font:700 10px Orbitron,sans-serif;letter-spacing:5px;color:#72dfff;text-shadow:0 0 15px #16baff; margin-bottom:23px}
 .nfs-plate{position:relative;margin:0 auto 22px;width:min(100%,480px);padding:19px 12px 15px;border:2px solid #d5e7f5;border-radius:12px;background:linear-gradient(145deg,#172b40,#07111e 55%,#172b40);box-shadow:0 0 0 5px #08111c,0 0 0 7px #1d8bb6,0 0 30px #12bfff66,inset 0 0 25px #168bff24;transform:skew(-2deg)}
 .nfs-plate:before,.nfs-plate:after{content:"";position:absolute;top:8px;width:6px;height:6px;border-radius:50%;background:#d7e8f5;box-shadow:0 0 7px #fff}
