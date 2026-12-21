@@ -286,6 +286,89 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
 .nfs-arrival{transition:opacity .72s ease,visibility .72s ease,transform .72s ease,filter .72s ease}
 .nfs-arrival.leaving{opacity:0;transform:scale(1.035);filter:blur(5px)}
 
+
+/* NFSPEED STARTUP V2.1 — blackout, physical rotary light switch, bumper-mounted plate */
+#nfs-startup{background:#000}
+.nfs-arrival{background:#000}
+.nfs-arrival:before{content:"";position:absolute;inset:0;background:#000;z-index:0}
+.nfs-blackout{position:absolute;inset:0;background:#000;z-index:1}
+.nfs-bumper-scene{position:absolute;inset:0;z-index:2;display:grid;place-items:center;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.nfs-bumper-scene.lights-on,.nfs-bumper-scene.plate-only{opacity:1}
+.nfs-bumper-shadow{position:absolute;left:50%;top:50%;width:min(110vw,1050px);height:min(46vh,390px);transform:translate(-50%,-43%);border-radius:50%;background:radial-gradient(ellipse,#14191e 0%,#080a0d 48%,transparent 72%);filter:blur(18px)}
+.nfs-bumper-body{position:relative;width:min(100vw,1100px);height:min(54vh,430px);min-height:230px;transform:perspective(900px) rotateX(-3deg);filter:drop-shadow(0 24px 28px #000)}
+.nfs-bumper-hood{position:absolute;left:8%;right:8%;top:2%;height:43%;border-radius:48% 48% 12% 12% / 38% 38% 10% 10%;background:linear-gradient(180deg,#15191e 0%,#080a0d 50%,#171c22 100%);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);box-shadow:inset 0 -15px 24px #000,inset 0 2px 5px #ffffff12}
+.nfs-bumper-grille{position:absolute;left:34%;right:34%;top:37%;height:28%;border:2px solid #343b43;border-radius:8px 8px 24px 24px;background:repeating-linear-gradient(90deg,#050607 0 8px,#252b31 9px 11px,#080a0d 12px 17px);box-shadow:0 8px 14px #000,inset 0 0 16px #000}
+.nfs-bumper-intake{position:absolute;top:43%;width:23%;height:27%;border:2px solid #343b43;background:linear-gradient(145deg,#11161b,#030405 65%);clip-path:polygon(9% 0,100% 0,82% 100%,0 82%);box-shadow:inset 0 0 18px #000}
+.nfs-bumper-intake.left{left:5%}.nfs-bumper-intake.right{right:5%;transform:scaleX(-1)}
+.nfs-bumper-lamp{position:absolute;top:27%;width:25%;height:15%;border:2px solid #303942;background:linear-gradient(180deg,#161c22,#080a0c);border-radius:55% 18% 42% 18%;filter:brightness(.45);transition:filter .5s,box-shadow .5s}
+.nfs-bumper-lamp.left{left:7%;transform:skewX(-13deg)}.nfs-bumper-lamp.right{right:7%;transform:scaleX(-1) skewX(-13deg)}
+.nfs-bumper-lamp:before,.nfs-bumper-lamp:after{content:"";position:absolute;top:35%;height:24%;border-radius:20px;background:#dff7ff;opacity:.06;transition:opacity .5s,box-shadow .5s}
+.nfs-bumper-lamp:before{left:9%;width:70%}.nfs-bumper-lamp:after{right:5%;width:13%;background:#ff304f}
+.nfs-bumper-scene.lights-on .nfs-bumper-lamp{filter:brightness(1.8);box-shadow:0 0 18px #c9f4ff66}
+.nfs-bumper-scene.lights-on .nfs-bumper-lamp:before{opacity:1;box-shadow:0 0 14px #dff7ff,0 0 35px #bcecff,0 0 70px #a9e8ff}
+.nfs-bumper-scene.lights-on .nfs-bumper-lamp:after{opacity:.9;box-shadow:0 0 12px #ff304f}
+.nfs-bumper-scene.lights-on .nfs-bumper-body:after{content:"";position:absolute;left:-10%;right:-10%;top:34%;height:3px;background:linear-gradient(90deg,transparent,#dff8ff88 12%,transparent 34% 66%,#dff8ff88 88%,transparent);filter:blur(8px);box-shadow:0 0 30px #dff8ff66}
+.nfs-mounted-plate{position:absolute;z-index:5;left:50%;top:64%;transform:translate(-50%,-50%) perspective(500px) rotateX(2deg);width:min(43vw,350px);min-width:230px;height:76px;border:5px solid #333a42;border-radius:5px;background:linear-gradient(180deg,#e9edf0,#aeb8c1 13%,#e0e5e9 24%,#cbd2d8 100%);color:#111820;box-shadow:0 0 0 2px #080a0c,0 7px 15px #000,inset 0 0 0 1px #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .65s ease,transform .65s ease}
+.nfs-bumper-scene.plate-only .nfs-mounted-plate{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) perspective(500px) rotateX(2deg) scale(1)}
+.nfs-mounted-plate:active{filter:brightness(1.12)}
+.nfs-mounted-name{font:900 clamp(21px,4vw,31px) Orbitron,sans-serif;letter-spacing:2px;text-shadow:0 1px #fff}
+.nfs-mounted-name i{font-style:normal;color:#c51e3e}
+.nfs-mounted-sub{font:700 6px Inter,sans-serif;letter-spacing:3px;margin-top:1px;color:#333e49}
+.nfs-mounted-enter{font:800 7px Orbitron,sans-serif;letter-spacing:2px;color:#9d1830;margin-top:4px}
+.nfs-plate-fastener{position:absolute;top:8px;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#78828a 55%,#30363c);box-shadow:0 1px 2px #555}
+.nfs-plate-fastener.left{left:8px}.nfs-plate-fastener.right{right:8px}
+.nfs-headlight-control-wrap{position:absolute;z-index:10;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;width:160px}
+.nfs-switch-caption,.nfs-switch-instruction{font:700 8px Orbitron,sans-serif;letter-spacing:2px;color:#77818b;text-shadow:0 1px 4px #000}
+.nfs-rotary-switch{position:relative;width:76px;height:76px;border-radius:50%;border:1px solid #68727c;background:radial-gradient(circle,#4d555e 0 34%,#171c22 37% 55%,#07090c 58% 100%);box-shadow:0 0 0 5px #0b0e12,0 0 0 6px #424951,0 8px 18px #000,inset 0 2px 6px #ffffff35;display:grid;place-items:center}
+.nfs-switch-ring{position:absolute;inset:7px;border-radius:50%;border:1px solid #9aa2aa55;box-shadow:inset 0 0 8px #000}
+.nfs-switch-knob{position:relative;width:43px;height:43px;border-radius:50%;border:1px solid #929aa1;background:linear-gradient(145deg,#646d75,#20262c 55%,#0b0e12);box-shadow:inset 0 2px 4px #fff4,0 2px 5px #000;display:grid;place-items:center;transition:transform .35s}
+.nfs-switch-knob i{position:absolute;top:4px;width:3px;height:9px;border-radius:2px;background:#e7edf2;box-shadow:0 0 5px #fff}
+.nfs-switch-knob b{font:700 9px Orbitron;color:#dbe4ea;margin-top:6px}
+.nfs-rotary-switch[aria-pressed="true"] .nfs-switch-knob{transform:rotate(45deg)}
+.nfs-rotary-switch[aria-pressed="true"]{box-shadow:0 0 0 5px #0b0e12,0 0 0 6px #424951,0 0 22px #c9f4ff44,0 8px 18px #000,inset 0 2px 6px #ffffff35}
+.nfs-switch-symbol{position:absolute;right:-26px;top:31px;color:#87939e;font:700 7px Orbitron;letter-spacing:1px}
+.nfs-arrival-state{position:absolute;z-index:8;top:15%;left:0;right:0;text-align:center;color:#53606c;font:700 8px Orbitron;letter-spacing:3px;opacity:.7}
+.nfs-bumper-scene.plate-only .nfs-arrival-state{display:none}
+.nfs-skip{border-color:#42484f;background:#07090bd9}
+@media(max-width:650px){
+ .nfs-bumper-body{width:112vw;height:38vh;min-height:220px;transform:perspective(700px) rotateX(-5deg)}
+ .nfs-bumper-shadow{top:48%;width:130vw;height:34vh}
+ .nfs-bumper-hood{left:3%;right:3%;height:40%}
+ .nfs-bumper-grille{left:32%;right:32%;top:38%;height:26%}
+ .nfs-bumper-intake{top:44%;width:24%;height:25%}
+ .nfs-bumper-lamp{top:28%;width:27%;height:14%}
+ .nfs-mounted-plate{top:65%;width:min(66vw,330px);min-width:220px;height:65px}
+ .nfs-headlight-control-wrap{bottom:max(17px,env(safe-area-inset-bottom))}
+ .nfs-rotary-switch{width:68px;height:68px}
+ .nfs-arrival-state{top:20%}
+}
+/* A fuller driver-seat view: wheel, centre console and door trim */
+.nfs-steering-wheel{position:absolute;z-index:4;left:50%;bottom:-7%;width:clamp(180px,34vw,330px);height:clamp(180px,34vw,330px);transform:translateX(-50%);border-radius:50%;border:15px solid #090c10;box-shadow:inset 0 0 0 3px #59616a,0 0 0 2px #202830,0 12px 28px #000;opacity:.96}
+.nfs-wheel-rim{position:absolute;inset:7px;border-radius:50%;border:5px solid #343c44;box-shadow:inset 0 0 8px #000}
+.nfs-wheel-spoke{position:absolute;top:44%;width:38%;height:18%;background:linear-gradient(180deg,#3b444d,#0b0e12);border:1px solid #68727c55}
+.nfs-wheel-spoke.left{left:0;clip-path:polygon(0 0,100% 20%,88% 100%,0 70%)}
+.nfs-wheel-spoke.right{right:0;clip-path:polygon(0 20%,100% 0,100% 70%,12% 100%)}
+.nfs-wheel-spoke.bottom{left:39%;top:61%;width:22%;height:34%;clip-path:polygon(0 0,100% 0,78% 100%,22% 100%)}
+.nfs-wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:31%;height:31%;border-radius:50%;background:radial-gradient(circle at 35% 25%,#444d56,#11161b 65%);border:2px solid #626b74;box-shadow:0 4px 12px #000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e8edf3}
+.nfs-wheel-hub b{font:900 21px Orbitron;color:#e7edf2}.nfs-wheel-hub small{font:700 5px Orbitron;letter-spacing:1px;color:#d4dce2}
+.nfs-center-console{position:absolute;z-index:3;left:50%;bottom:-28%;transform:translateX(-50%) perspective(500px) rotateX(18deg);width:clamp(180px,29vw,300px);height:48%;border:2px solid #343d46;border-radius:22px 22px 8px 8px;background:linear-gradient(90deg,#080b0f,#20262d 18%,#080b10 50%,#20262d 82%,#080b0f);box-shadow:0 -8px 28px #000,inset 0 0 22px #000;display:flex;flex-direction:column;align-items:center;padding:18px 12px;gap:10px}
+.nfs-console-screen{width:88%;padding:9px;background:linear-gradient(100deg,#07131d,#102c3c);border:1px solid #53616c;border-radius:5px;text-align:center;color:#dff7ff;font:700 9px Orbitron;letter-spacing:2px;box-shadow:0 0 12px #00baff22}
+.nfs-console-screen b{color:#ff6078;margin-left:8px}
+.nfs-climate-row{display:flex;align-items:center;justify-content:space-around;width:92%;padding:7px;color:#dce3e9;font:700 8px Rajdhani;border:1px solid #424b54;background:#080b0f;border-radius:5px}
+.nfs-climate-row i{font-style:normal;color:#ff6178;font-size:14px}.nfs-climate-row span{color:#91a0ad}
+.nfs-console-buttons{display:flex;gap:8px}.nfs-console-buttons i{width:20px;height:11px;border:1px solid #6c7781;border-radius:3px;background:linear-gradient(#303942,#080b0f);box-shadow:0 1px 3px #000}
+.nfs-gear-area{position:relative;width:54%;height:70px;border:1px solid #343d46;border-radius:10px;background:linear-gradient(90deg,#11161b,#050709);display:grid;place-items:center}
+.nfs-gear-stick{width:18px;height:30px;border-radius:8px 8px 4px 4px;background:linear-gradient(90deg,#161b20,#858e97,#20262d);box-shadow:0 0 8px #000}
+.nfs-gear-label{font:700 6px Orbitron;color:#9caab6;letter-spacing:1px;margin-top:-7px}
+.nfs-door-trim{position:absolute;z-index:2;bottom:0;width:16%;height:53%;border-top:2px solid #59636d;background:linear-gradient(90deg,#05070a,#1a2026 45%,#07090c);opacity:.92}
+.nfs-door-trim.left{left:-3%;clip-path:polygon(0 0,100% 15%,100% 100%,0 100%)}.nfs-door-trim.right{right:-3%;clip-path:polygon(0 15%,100% 0,100% 100%,0 100%)}
+@media(max-width:650px){
+ .nfs-steering-wheel{width:clamp(150px,46vw,220px);height:clamp(150px,46vw,220px);border-width:11px;bottom:-4%}
+ .nfs-wheel-hub b{font-size:16px}
+ .nfs-center-console{width:clamp(170px,43vw,220px);height:43%;bottom:-25%;padding:12px 8px;gap:7px}
+ .nfs-door-trim{height:48%;width:13%}
+}
+
 </style>
 </head>
 <body>
@@ -293,22 +376,34 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
   <button class="nfs-skip" id="nfs-skip" type="button">SKIP INTRO <span aria-hidden="true">↗</span></button>
 
   <div class="nfs-stage nfs-arrival active" id="nfs-arrival">
-    <div class="nfs-car-photo" role="img" aria-label="Black BMW M4 front view in a dark garage"></div>
-    <div class="nfs-arrival-shade"></div>
-    <div class="nfs-arrival-lines" aria-hidden="true"></div>
-    <div class="nfs-arrival-copy">
-      <div class="nfs-overline"><span></span> NFSPEED PERFORMANCE SYSTEM</div>
-      <div class="nfs-arrival-title">BUILT TO <b>CREATE.</b></div>
-      <div class="nfs-arrival-sub">WELCOME TO YOUR CREATOR HQ</div>
-      <button class="nfs-plate nfs-plate-button" id="nfs-enter-cockpit" type="button" aria-label="Touch the NFSPEED YR number plate to enter the cockpit">
-        <span class="nfs-plate-screw left"></span><span class="nfs-plate-screw right"></span>
-        <span class="nfs-plate-name">NFSPEED <i>| YR</i></span>
-        <span class="nfs-plate-sub">CREATOR RACING DIVISION</span>
-        <span class="nfs-plate-touch">TOUCH TO ENTER <b>→</b></span>
-      </button>
-      <div class="nfs-arrival-foot"><span>BMW M-INSPIRED EXPERIENCE</span><span>01 / 02</span></div>
+    <div class="nfs-blackout" aria-hidden="true"></div>
+    <div class="nfs-bumper-scene" id="nfs-bumper-scene" aria-label="Dark front bumper with NFSPEED YR plate">
+      <div class="nfs-bumper-shadow"></div>
+      <div class="nfs-bumper-body">
+        <div class="nfs-bumper-hood"></div>
+        <div class="nfs-bumper-grille"></div>
+        <div class="nfs-bumper-intake left"></div>
+        <div class="nfs-bumper-intake right"></div>
+        <div class="nfs-bumper-lamp left"></div>
+        <div class="nfs-bumper-lamp right"></div>
+        <button class="nfs-mounted-plate" id="nfs-enter-cockpit" type="button" aria-label="Touch the NFSPEED YR plate to enter cockpit">
+          <span class="nfs-plate-fastener left"></span><span class="nfs-plate-fastener right"></span>
+          <span class="nfs-mounted-name">NFSPEED <i>| YR</i></span>
+          <span class="nfs-mounted-sub">CREATOR DIVISION</span>
+          <span class="nfs-mounted-enter">TOUCH TO ENTER</span>
+        </button>
+      </div>
     </div>
-    <div class="nfs-headlight-flare" aria-hidden="true"></div>
+    <div class="nfs-headlight-control-wrap">
+      <div class="nfs-switch-caption">LIGHT CONTROL</div>
+      <button class="nfs-rotary-switch" id="nfs-headlight-control" type="button" aria-label="Turn headlights on" aria-pressed="false">
+        <span class="nfs-switch-ring"></span>
+        <span class="nfs-switch-knob"><i></i><b>0</b></span>
+        <span class="nfs-switch-symbol">AUTO</span>
+      </button>
+      <div class="nfs-switch-instruction" id="nfs-headlight-instruction">TURN TO POSITION I</div>
+    </div>
+    <div class="nfs-arrival-state" id="nfs-arrival-state">SYSTEM STANDBY</div>
   </div>
 
   <div class="nfs-stage nfs-cockpit-stage" id="nfs-cockpit">
@@ -323,6 +418,17 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
         <div class="nfs-controls"><i></i><i></i><i></i></div>
       </div>
       <div class="nfs-dash-lower"></div>
+      <div class="nfs-steering-wheel" aria-hidden="true">
+        <div class="nfs-wheel-rim"></div><div class="nfs-wheel-spoke left"></div><div class="nfs-wheel-spoke right"></div>
+        <div class="nfs-wheel-spoke bottom"></div><div class="nfs-wheel-hub"><b>N</b><small>NFSPEED</small></div>
+      </div>
+      <div class="nfs-center-console" aria-hidden="true">
+        <div class="nfs-console-screen">NFSPEED <b>SPORT</b></div>
+        <div class="nfs-climate-row"><i>−</i><b>21.5°</b><i>+</i><span>A/C</span><span>MAX</span></div>
+        <div class="nfs-console-buttons"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="nfs-gear-area"><div class="nfs-gear-stick"></div><div class="nfs-gear-label">P · R · N · D</div></div>
+      </div>
+      <div class="nfs-door-trim left" aria-hidden="true"></div><div class="nfs-door-trim right" aria-hidden="true"></div>
     </div>
     <div class="nfs-cockpit-vignette"></div>
     <div class="nfs-cockpit-content">
@@ -547,6 +653,10 @@ try {
   const screen=document.getElementById("nfs-startup");
   const arrival=document.getElementById("nfs-arrival");
   const cockpit=document.getElementById("nfs-cockpit");
+  const bumper=document.getElementById("nfs-bumper-scene");
+  const headlight=document.getElementById("nfs-headlight-control");
+  const headlightHint=document.getElementById("nfs-headlight-instruction");
+  const arrivalState=document.getElementById("nfs-arrival-state");
   const plate=document.getElementById("nfs-enter-cockpit");
   const fingerprint=document.getElementById("nfs-fingerprint");
   const authStatus=document.getElementById("nfs-auth-status");
@@ -554,28 +664,41 @@ try {
   const engine=document.getElementById("nfs-engine-start");
   const ignitionHint=document.getElementById("nfs-ignition-hint");
   const skip=document.getElementById("nfs-skip");
-  if(!screen||!arrival||!cockpit||!plate||!fingerprint||!engine||!skip)return;
+  if(!screen||!arrival||!cockpit||!bumper||!headlight||!plate||!fingerprint||!engine||!skip)return;
 
   const SESSION_KEY="nfspeed_startup_v2_done";
-  let unlocked=false;
-  let ignitionStarted=false;
-
+  let lightStep=0,unlocked=false,ignitionStarted=false;
   function finishStartup(){
     try{sessionStorage.setItem(SESSION_KEY,"1")}catch(e){}
     screen.classList.add("hide");
     window.setTimeout(()=>screen.remove(),800);
   }
-  try{
-    if(sessionStorage.getItem(SESSION_KEY)==="1"){
-      screen.remove();
-      return;
-    }
-  }catch(e){}
-
+  try{if(sessionStorage.getItem(SESSION_KEY)==="1"){screen.remove();return}}catch(e){}
   skip.addEventListener("click",finishStartup);
 
+  headlight.addEventListener("click",()=>{
+    if(lightStep===0){
+      lightStep=1;
+      headlight.setAttribute("aria-pressed","true");
+      headlight.setAttribute("aria-label","Turn headlights off");
+      bumper.classList.add("lights-on");
+      arrivalState.textContent="HEADLIGHTS ON";
+      headlightHint.textContent="TURN BACK TO 0";
+    }else if(lightStep===1){
+      lightStep=2;
+      headlight.setAttribute("aria-pressed","false");
+      headlight.setAttribute("aria-label","Headlights off — touch the number plate");
+      bumper.classList.remove("lights-on");
+      bumper.classList.add("plate-only");
+      headlight.classList.add("hidden");
+      document.querySelector(".nfs-headlight-control-wrap").classList.add("hidden");
+      arrivalState.textContent="";
+      headlightHint.textContent="";
+    }
+  });
+
   plate.addEventListener("click",()=>{
-    if(!arrival.classList.contains("active"))return;
+    if(lightStep!==2||!arrival.classList.contains("active"))return;
     arrival.classList.add("leaving");
     window.setTimeout(()=>{
       arrival.classList.remove("active","leaving");
@@ -604,62 +727,31 @@ try {
   function playEngineStart(){
     const AudioContext=window.AudioContext||window.webkitAudioContext;
     if(!AudioContext)return;
-    const ctx=new AudioContext();
-    const now=ctx.currentTime;
+    const ctx=new AudioContext(),now=ctx.currentTime;
     const master=ctx.createGain();
     master.gain.setValueAtTime(.0001,now);
     master.gain.linearRampToValueAtTime(.34,now+.08);
     master.gain.exponentialRampToValueAtTime(.0001,now+2.15);
     master.connect(ctx.destination);
-
-    const low=ctx.createOscillator();
-    const lowGain=ctx.createGain();
-    const lowFilter=ctx.createBiquadFilter();
-    low.type="sawtooth";
-    low.frequency.setValueAtTime(42,now);
-    low.frequency.exponentialRampToValueAtTime(105,now+.38);
-    low.frequency.exponentialRampToValueAtTime(58,now+1.45);
-    lowFilter.type="lowpass";
-    lowFilter.frequency.setValueAtTime(150,now);
-    lowFilter.frequency.linearRampToValueAtTime(420,now+.35);
-    lowFilter.frequency.exponentialRampToValueAtTime(190,now+1.8);
-    lowGain.gain.value=.22;
-    low.connect(lowFilter);lowFilter.connect(lowGain);lowGain.connect(master);
-    low.start(now);low.stop(now+2.2);
-
-    const rev=ctx.createOscillator();
-    const revGain=ctx.createGain();
-    rev.type="triangle";
-    rev.frequency.setValueAtTime(72,now+.12);
-    rev.frequency.exponentialRampToValueAtTime(165,now+.52);
-    rev.frequency.exponentialRampToValueAtTime(92,now+1.5);
-    revGain.gain.setValueAtTime(.0001,now);
-    revGain.gain.linearRampToValueAtTime(.12,now+.18);
-    revGain.gain.exponentialRampToValueAtTime(.0001,now+1.75);
-    rev.connect(revGain);revGain.connect(master);
-    rev.start(now);rev.stop(now+1.8);
-
-    const length=Math.floor(ctx.sampleRate*1.8);
-    const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
-    const data=buffer.getChannelData(0);
+    const low=ctx.createOscillator(),lowGain=ctx.createGain(),lowFilter=ctx.createBiquadFilter();
+    low.type="sawtooth";low.frequency.setValueAtTime(42,now);low.frequency.exponentialRampToValueAtTime(105,now+.38);low.frequency.exponentialRampToValueAtTime(58,now+1.45);
+    lowFilter.type="lowpass";lowFilter.frequency.setValueAtTime(150,now);lowFilter.frequency.linearRampToValueAtTime(420,now+.35);lowFilter.frequency.exponentialRampToValueAtTime(190,now+1.8);
+    lowGain.gain.value=.22;low.connect(lowFilter);lowFilter.connect(lowGain);lowGain.connect(master);low.start(now);low.stop(now+2.2);
+    const rev=ctx.createOscillator(),revGain=ctx.createGain();
+    rev.type="triangle";rev.frequency.setValueAtTime(72,now+.12);rev.frequency.exponentialRampToValueAtTime(165,now+.52);rev.frequency.exponentialRampToValueAtTime(92,now+1.5);
+    revGain.gain.setValueAtTime(.0001,now);revGain.gain.linearRampToValueAtTime(.12,now+.18);revGain.gain.exponentialRampToValueAtTime(.0001,now+1.75);
+    rev.connect(revGain);revGain.connect(master);rev.start(now);rev.stop(now+1.8);
+    const length=Math.floor(ctx.sampleRate*1.8),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
     for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/length,1.5);
-    const noise=ctx.createBufferSource();
-    const noiseFilter=ctx.createBiquadFilter();
-    const noiseGain=ctx.createGain();
-    noise.buffer=buffer;
-    noiseFilter.type="lowpass";noiseFilter.frequency.value=230;
-    noiseGain.gain.setValueAtTime(.0001,now);
-    noiseGain.gain.linearRampToValueAtTime(.16,now+.12);
-    noiseGain.gain.exponentialRampToValueAtTime(.0001,now+1.35);
-    noise.connect(noiseFilter);noiseFilter.connect(noiseGain);noiseGain.connect(master);
-    noise.start(now);noise.stop(now+1.85);
+    const noise=ctx.createBufferSource(),noiseFilter=ctx.createBiquadFilter(),noiseGain=ctx.createGain();
+    noise.buffer=buffer;noiseFilter.type="lowpass";noiseFilter.frequency.value=230;
+    noiseGain.gain.setValueAtTime(.0001,now);noiseGain.gain.linearRampToValueAtTime(.16,now+.12);noiseGain.gain.exponentialRampToValueAtTime(.0001,now+1.35);
+    noise.connect(noiseFilter);noiseFilter.connect(noiseGain);noiseGain.connect(master);noise.start(now);noise.stop(now+1.85);
     window.setTimeout(()=>ctx.close(),2400);
   }
-
   engine.addEventListener("click",()=>{
     if(!unlocked||ignitionStarted)return;
-    ignitionStarted=true;
-    engine.disabled=true;
+    ignitionStarted=true;engine.disabled=true;
     engine.querySelector(".nfs-engine-label").innerHTML="ENGINE <b>STARTING…</b>";
     ignitionHint.textContent="ENGINE IGNITION IN PROGRESS";
     systemStatus.textContent="ENGINE STARTING";
