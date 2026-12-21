@@ -158,11 +158,50 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
 @media(max-width:650px){.nfs-driveby{width:105vw;height:clamp(115px,35vw,190px)}.nfs-driveby-blue{bottom:5%}.nfs-driveby-red{bottom:17%}#nfs-startup .nfs-startup-content{padding-bottom:28vh}}
 @media(prefers-reduced-motion:reduce){.nfs-driveby{animation:none!important;opacity:.45}}
 
+
+/* Immersive performance-car cockpit dashboard background */
+.nfs-race-track,.nfs-speedline,.nfs-driveby,.nfs-race-car,.nfs-real-car{display:none!important}
+.nfs-race-scene{background:radial-gradient(ellipse at 50% 38%,#142d43 0%,#07101b 46%,#02050a 100%);overflow:hidden}
+.nfs-dashboard{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#02050b00 0 42%,#03070de8 75%,#010307 100%)}
+.nfs-windshield{position:absolute;inset:0 0 32% 0;background:linear-gradient(180deg,#07132144,#07132105 55%,#02050b99);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}
+.nfs-windshield-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#1e8ecb35,transparent 60%),linear-gradient(90deg,#20bfff12,transparent 18% 82%,#ff355d12)}
+.nfs-dash-top{position:absolute;top:35%;left:-5%;width:110%;height:17%;border-radius:50% 50% 12% 12%;background:linear-gradient(180deg,#202a34,#080d14 22%,#03060b 75%);border-top:2px solid #60708066;box-shadow:0 -8px 28px #0b1725,inset 0 5px 12px #ffffff0d}
+.nfs-dash-top span{position:absolute;top:20%;width:18%;height:5px;border-radius:50%;background:#21c9ff;filter:blur(5px);opacity:.6}
+.nfs-dash-top span:nth-child(1){left:12%}.nfs-dash-top span:nth-child(2){left:41%;background:#ff3c5d}.nfs-dash-top span:nth-child(3){right:12%}
+.nfs-gauge{position:absolute;top:44%;width:clamp(135px,29vw,280px);aspect-ratio:1;border-radius:50%;border:10px solid #111b25;background:radial-gradient(circle,#121e2b 0 55%,#05090e 57%);box-shadow:0 0 0 2px #65748266,0 0 22px #1b9bd955,inset 0 0 22px #000;display:grid;place-items:center}
+.nfs-gauge:before{content:"";position:absolute;inset:9px;border-radius:50%;border:3px solid #23bfff;box-shadow:0 0 13px #16baff,inset 0 0 12px #138acb55;opacity:.75}
+.nfs-gauge-left{left:5%}.nfs-gauge-right{right:5%}
+.nfs-gauge-face{position:relative;width:72%;height:72%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#d9efff;text-shadow:0 0 8px #1cbfff}
+.nfs-gauge-face b{font:700 11px Orbitron,sans-serif;letter-spacing:3px;color:#4bd7ff}
+.nfs-gauge-face strong{font:600 clamp(9px,1.7vw,13px) Rajdhani,sans-serif;letter-spacing:2px;margin-top:10px}
+.nfs-gauge-face i{position:absolute;width:42%;height:2px;background:#ff526d;left:50%;top:50%;transform-origin:left center;transform:rotate(-34deg);box-shadow:0 0 8px #ff355d}
+.nfs-gauge-ticks{position:absolute;inset:20px;border-radius:50%;border:1px dashed #a5c8dc55}
+.nfs-center-stack{position:absolute;top:48%;left:50%;transform:translateX(-50%);width:clamp(120px,24vw,230px);display:flex;flex-direction:column;align-items:center;gap:9px}
+.nfs-vent{width:100%;height:18px;border:1px solid #66748288;border-radius:5px;background:linear-gradient(#101923,#05090e);display:flex;justify-content:space-evenly;align-items:center;box-shadow:0 0 10px #000}
+.nfs-vent i{width:2px;height:9px;background:#8999a7;box-shadow:0 0 4px #22bfff55}
+.nfs-screen{width:86%;height:76px;border:4px solid #283643;border-radius:8px;background:radial-gradient(ellipse at 50% 20%,#12334b,#030910 75%);box-shadow:0 0 14px #10a9ff55,inset 0 0 16px #000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#b9efff}
+.nfs-screen span{font:800 12px Orbitron,sans-serif;letter-spacing:2px;text-shadow:0 0 8px #19bfff}
+.nfs-screen b{font:700 8px Orbitron,sans-serif;letter-spacing:2px;color:#ff647d}
+.nfs-screen small{font:600 7px Orbitron,sans-serif;letter-spacing:2px;color:#73a6c3}
+.nfs-controls{display:flex;gap:12px}
+.nfs-controls i{width:18px;height:18px;border-radius:50%;border:2px solid #71818e;background:radial-gradient(circle at 35% 30%,#465867,#080d13);box-shadow:0 0 7px #0e9bd455}
+.nfs-dash-lower{position:absolute;left:-10%;right:-10%;bottom:-24%;height:58%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#26313b 0%,#0b1119 12%,#030609 62%);border-top:3px solid #53616d;box-shadow:0 -12px 30px #000,inset 0 10px 25px #ffffff0b}
+.nfs-startup-content{z-index:30!important}
+@media(max-width:650px){.nfs-gauge{top:46%;width:clamp(112px,34vw,165px);border-width:7px}.nfs-gauge-left{left:-3%}.nfs-gauge-right{right:-3%}.nfs-center-stack{top:50%;width:31vw}.nfs-screen{height:58px}.nfs-dash-top{top:37%;height:14%}.nfs-dash-lower{height:52%;bottom:-20%}}
+@media(prefers-reduced-motion:reduce){.nfs-dashboard *{animation:none!important}}
+
 </style>
 </head>
 <body>
 <section id="nfs-startup" aria-label="NFSpeed welcome screen">
-  <div class="nfs-race-scene" aria-hidden="true"><div class="nfs-race-track"></div><div class="nfs-speedline one"></div><div class="nfs-speedline two"></div><div class="nfs-driveby nfs-driveby-blue" aria-hidden="true"><img src="https://zegaero.com/assets/car-ai-bmw-f82-mGperA_B.png" alt=""></div><div class="nfs-driveby nfs-driveby-red" aria-hidden="true"><img src="https://platform.cstatic-images.com/in/v2/stock_photos/7a881d7a-049c-4d9f-b48e-ecb8e4dd829e/70b490e7-c2d4-457a-a9b6-8a96ee92f0b1.png" alt=""></div></div><div class="nfs-startup-glow"></div><div class="nfs-light left"></div><div class="nfs-light right"></div>
+  <div class="nfs-race-scene" aria-hidden="true"><div class="nfs-race-track"></div><div class="nfs-speedline one"></div><div class="nfs-speedline two"></div><div class="nfs-dashboard" aria-hidden="true">
+  <div class="nfs-windshield"><div class="nfs-windshield-glow"></div></div>
+  <div class="nfs-dash-top"><span></span><span></span><span></span></div>
+  <div class="nfs-gauge nfs-gauge-left"><div class="nfs-gauge-ticks"></div><div class="nfs-gauge-face"><b>RPM</b><strong>0  2  4  6  8</strong><i></i></div></div>
+  <div class="nfs-gauge nfs-gauge-right"><div class="nfs-gauge-ticks"></div><div class="nfs-gauge-face"><b>KM/H</b><strong>0  80  160  240</strong><i></i></div></div>
+  <div class="nfs-center-stack"><div class="nfs-vent"><i></i><i></i><i></i><i></i><i></i></div><div class="nfs-screen"><span>NFSPEED</span><b>DRIVE MODE</b><small>SYSTEM READY</small></div><div class="nfs-controls"><i></i><i></i><i></i></div></div>
+  <div class="nfs-dash-lower"></div>
+</div></div><div class="nfs-startup-glow"></div><div class="nfs-light left"></div><div class="nfs-light right"></div>
   <div class="nfs-startup-content">
     <div class="nfs-startup-kicker">NFSPEED PERFORMANCE SYSTEM</div>
     <div class="nfs-plate"><div class="nfs-plate-name">NFSPEED <span>| YR</span></div><div class="nfs-plate-sub">CREATOR RACING DIVISION</div></div>
