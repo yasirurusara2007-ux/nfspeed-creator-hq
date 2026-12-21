@@ -370,7 +370,7 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
 }
 
 
-/* NFSPEED STARTUP V2.4 — blue-white twin headlights in pure darkness, then the same BMW front */
+/* NFSPEED STARTUP V2.5 — use the complete selected dark-blue BMW picture unchanged; add only the mounted NFSPEED plate */
 .nfs-bumper-scene{background:#000}
 .nfs-bumper-shadow{display:none!important}
 .nfs-bumper-body{
@@ -378,70 +378,39 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
   width:min(100vw,70vh,620px)!important;
   height:auto!important;
   min-height:0!important;
-  aspect-ratio:2787 / 3858!important;
+  aspect-ratio:1 / 1!important;
   transform:none!important;
   filter:none!important;
   background-color:#000;
   background-image:none;
   background-repeat:no-repeat;
   background-position:center center;
-  background-size:100% 100%;
-  transition:filter .65s ease,background-image .65s ease;
+  background-size:contain;
+  transition:filter .55s ease,background-image .55s ease;
 }
+/* Keep the selected source picture whole: no masks, crops, cut-outs or generated lights. */
+.nfs-bumper-body:before,.nfs-bumper-body:after{display:none!important;content:none!important}
 .nfs-bumper-body > :not(.nfs-mounted-plate){display:none!important}
-/* These two sculpted LED units are the ONLY visible objects on the first tap. */
-.nfs-bumper-body:before,.nfs-bumper-body:after{
-  content:"";
-  position:absolute;
-  top:55.5%;
-  width:30%;
-  height:7.2%;
-  pointer-events:none;
-  opacity:0;
-  clip-path:polygon(0 38%,12% 10%,72% 0,100% 28%,88% 78%,20% 100%);
-  background:
-    linear-gradient(168deg,transparent 0 22%,#d8f5ff 25% 31%,#83d7ff 35% 41%,transparent 46%),
-    linear-gradient(180deg,#122c4b 0%,#06101c 38%,#0b2540 65%,#02060c 100%);
-  border:1px solid #83d7ff;
-  filter:drop-shadow(0 0 5px #a7e9ff) drop-shadow(0 0 13px #168bff) drop-shadow(0 0 27px #087bff);
-  transition:opacity .55s ease,filter .55s ease;
-}
-.nfs-bumper-body:before{left:7%;transform:skewX(-8deg)}
-.nfs-bumper-body:after{right:7%;transform:scaleX(-1) skewX(-8deg)}
-.nfs-bumper-scene.lights-on .nfs-bumper-body{
-  background-image:none!important;
-}
-.nfs-bumper-scene.lights-on .nfs-bumper-body:before,
-.nfs-bumper-scene.lights-on .nfs-bumper-body:after{
-  opacity:1;
-  filter:drop-shadow(0 0 7px #dff8ff) drop-shadow(0 0 18px #45bfff) drop-shadow(0 0 38px #087bff);
-}
-.nfs-bumper-scene.lights-on .nfs-bumper-body:before{
-  box-shadow:inset 0 0 8px #dff8ff,0 0 24px #168bff;
-}
-/* Second tap reveals the same front photograph; the blue lights stay aligned
-   over their positions and the plate fades in at its fixed bumper location. */
+.nfs-bumper-scene.lights-on .nfs-bumper-body,
 .nfs-bumper-scene.plate-only .nfs-bumper-body{
-  background-image:url("https://images.pexels.com/photos/3581833/pexels-photo-3581833.jpeg?auto=compress&cs=tinysrgb&w=1920")!important;
-  filter:brightness(.78) contrast(1.18) saturate(.82) drop-shadow(0 20px 28px #000)!important;
+  background-image:url("https://i.pinimg.com/474x/a6/c4/1b/a6c41b131975edd538e721f9b51a7409.jpg")!important;
+  background-size:contain!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
 }
-.nfs-bumper-scene.plate-only .nfs-bumper-body:before,
-.nfs-bumper-scene.plate-only .nfs-bumper-body:after{
-  opacity:.72;
-  filter:drop-shadow(0 0 5px #e8faff) drop-shadow(0 0 15px #168bff);
-}
+/* The second tap adds the plate over the existing photo; the photo itself stays untouched. */
 .nfs-mounted-plate{
-  top:72%!important;left:50%!important;
+  top:73%!important;left:50%!important;
   width:min(58vw,330px)!important;min-width:210px;height:58px!important;
   z-index:5!important;
   border:3px solid #252b31!important;border-radius:3px!important;
   background:linear-gradient(180deg,#f0f2f4 0%,#cbd2d8 18%,#e6eaed 52%,#b8c1c9 100%)!important;
   box-shadow:0 0 0 2px #080a0c,0 5px 12px #000d,inset 0 1px 2px #fff!important;
   opacity:0;pointer-events:none;
-  transition:opacity .55s ease!important;
+  transition:opacity .45s ease!important;
 }
 .nfs-bumper-scene.plate-only .nfs-mounted-plate{
-  top:72%!important;left:50%!important;
+  top:73%!important;left:50%!important;
   opacity:1;pointer-events:auto;
 }
 .nfs-mounted-name{font-size:clamp(18px,3.8vw,27px)!important;letter-spacing:1.6px!important}
@@ -453,10 +422,9 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
 }
 @media(max-width:650px){
   .nfs-bumper-body{width:min(100vw,70vh)!important}
-  .nfs-mounted-plate{top:72%!important;width:min(58vw,330px)!important;min-width:210px}
-  .nfs-bumper-scene.plate-only .nfs-mounted-plate{top:72%!important}
+  .nfs-mounted-plate{top:73%!important;width:min(58vw,330px)!important;min-width:210px}
+  .nfs-bumper-scene.plate-only .nfs-mounted-plate{top:73%!important}
 }
-
 </style>
 </head>
 <body>
