@@ -370,7 +370,7 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
 }
 
 
-/* NFSPEED STARTUP V2.3 — headlights-only reveal, then the same front photo with a fixed mounted plate */
+/* NFSPEED STARTUP V2.4 — blue-white twin headlights in pure darkness, then the same BMW front */
 .nfs-bumper-scene{background:#000}
 .nfs-bumper-shadow{display:none!important}
 .nfs-bumper-body{
@@ -381,45 +381,54 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
   aspect-ratio:2787 / 3858!important;
   transform:none!important;
   filter:none!important;
-  background-image:url("https://images.pexels.com/photos/3581833/pexels-photo-3581833.jpeg?auto=compress&cs=tinysrgb&w=1920");
+  background-color:#000;
+  background-image:none;
   background-repeat:no-repeat;
   background-position:center center;
   background-size:100% 100%;
-  transition:filter .65s ease,mask-image .65s ease;
+  transition:filter .65s ease,background-image .65s ease;
 }
 .nfs-bumper-body > :not(.nfs-mounted-plate){display:none!important}
-/* First tap: reveal only the two real headlight areas from the same front photo.
-   Everything between and around them remains pure black. */
+/* These two sculpted LED units are the ONLY visible objects on the first tap. */
+.nfs-bumper-body:before,.nfs-bumper-body:after{
+  content:"";
+  position:absolute;
+  top:55.5%;
+  width:30%;
+  height:7.2%;
+  pointer-events:none;
+  opacity:0;
+  clip-path:polygon(0 38%,12% 10%,72% 0,100% 28%,88% 78%,20% 100%);
+  background:
+    linear-gradient(168deg,transparent 0 22%,#d8f5ff 25% 31%,#83d7ff 35% 41%,transparent 46%),
+    linear-gradient(180deg,#122c4b 0%,#06101c 38%,#0b2540 65%,#02060c 100%);
+  border:1px solid #83d7ff;
+  filter:drop-shadow(0 0 5px #a7e9ff) drop-shadow(0 0 13px #168bff) drop-shadow(0 0 27px #087bff);
+  transition:opacity .55s ease,filter .55s ease;
+}
+.nfs-bumper-body:before{left:7%;transform:skewX(-8deg)}
+.nfs-bumper-body:after{right:7%;transform:scaleX(-1) skewX(-8deg)}
 .nfs-bumper-scene.lights-on .nfs-bumper-body{
-  filter:brightness(1.65) contrast(1.22) saturate(.72) drop-shadow(0 0 18px #dff7ff55)!important;
-  -webkit-mask-image:
-    radial-gradient(ellipse 18% 7% at 23% 57%,#000 0 48%,#000b 66%,transparent 100%),
-    radial-gradient(ellipse 18% 7% at 77% 57%,#000 0 48%,#000b 66%,transparent 100%);
-  mask-image:
-    radial-gradient(ellipse 18% 7% at 23% 57%,#000 0 48%,#000b 66%,transparent 100%),
-    radial-gradient(ellipse 18% 7% at 77% 57%,#000 0 48%,#000b 66%,transparent 100%);
-  -webkit-mask-composite: source-over;
-  mask-composite: add;
+  background-image:none!important;
 }
+.nfs-bumper-scene.lights-on .nfs-bumper-body:before,
 .nfs-bumper-scene.lights-on .nfs-bumper-body:after{
-  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse 20% 8% at 23% 57%,#eafaff55 0%,#c8efff24 48%,transparent 100%),
-    radial-gradient(ellipse 20% 8% at 77% 57%,#eafaff55 0%,#c8efff24 48%,transparent 100%);
-  mix-blend-mode:screen;filter:blur(5px);
+  opacity:1;
+  filter:drop-shadow(0 0 7px #dff8ff) drop-shadow(0 0 18px #45bfff) drop-shadow(0 0 38px #087bff);
 }
-/* Second tap: reveal that exact same photo in full. The headlights remain lit,
-   and the plate fades in on the bumper at one fixed coordinate. */
+.nfs-bumper-scene.lights-on .nfs-bumper-body:before{
+  box-shadow:inset 0 0 8px #dff8ff,0 0 24px #168bff;
+}
+/* Second tap reveals the same front photograph; the blue lights stay aligned
+   over their positions and the plate fades in at its fixed bumper location. */
 .nfs-bumper-scene.plate-only .nfs-bumper-body{
-  filter:brightness(.78) contrast(1.18) saturate(.78) drop-shadow(0 20px 28px #000)!important;
-  -webkit-mask-image:none!important;mask-image:none!important;
+  background-image:url("https://images.pexels.com/photos/3581833/pexels-photo-3581833.jpeg?auto=compress&cs=tinysrgb&w=1920")!important;
+  filter:brightness(.78) contrast(1.18) saturate(.82) drop-shadow(0 20px 28px #000)!important;
 }
+.nfs-bumper-scene.plate-only .nfs-bumper-body:before,
 .nfs-bumper-scene.plate-only .nfs-bumper-body:after{
-  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse 20% 8% at 23% 57%,#eafaff88 0%,#c8efff35 42%,transparent 100%),
-    radial-gradient(ellipse 20% 8% at 77% 57%,#eafaff88 0%,#c8efff35 42%,transparent 100%);
-  mix-blend-mode:screen;filter:blur(6px);
+  opacity:.72;
+  filter:drop-shadow(0 0 5px #e8faff) drop-shadow(0 0 15px #168bff);
 }
 .nfs-mounted-plate{
   top:72%!important;left:50%!important;
