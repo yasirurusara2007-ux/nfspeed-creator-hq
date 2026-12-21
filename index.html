@@ -195,7 +195,15 @@ async function sendGemini(state, button) {
     state.box.scrollTop = state.box.scrollHeight;
   } catch (error) {
     console.error("NFSpeed Gemini error:", error);
-    waiting.textContent = explainError(error);
+    const explanation = explainError(error);
+    const errorCode = String(error?.code || "no-error-code");
+    const errorMessage = String(error?.message || error || "No additional error message");
+    const safeMessage = errorMessage
+      .replace(/AIza[0-9A-Za-z_-]{20,}/g, "[redacted key]")
+      .replace(/6L[a-zA-Z0-9_-]{30,}/g, "[redacted site key]")
+      .replace(/[\\r\\n\\t]+/g, " ")
+      .slice(0, 500);
+    waiting.textContent = explanation + "\\n\\nDiagnostic code: " + errorCode + "\\nDetails: " + safeMessage;
   } finally {
     button.disabled = false;
     button.textContent = "SEND";
