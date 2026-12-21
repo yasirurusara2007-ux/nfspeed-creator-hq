@@ -67,6 +67,20 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
 #nfs-startup:after{content:"";position:absolute;left:-20%;right:-20%;bottom:-42%;height:75%;background:repeating-linear-gradient(90deg,transparent 0 12%,#1cbfff18 12.2% 12.5%,transparent 12.8% 25%);transform:perspective(300px) rotateX(62deg);filter:blur(1px)}
 @keyframes nfsRoad{to{background-position:0 240px}}
 
+
+/* Photographic racing cars: blue BMW M4 and red Audi R8 */
+.nfs-race-scene{background:radial-gradient(ellipse at 50% 42%,#17314b55,transparent 60%),linear-gradient(180deg,#02071120 20%,#020711aa 100%)}
+.nfs-race-track{opacity:.42}
+.nfs-race-car{display:none!important}
+.nfs-real-car{position:absolute;bottom:3%;width:min(61vw,760px);height:min(58vh,500px);background-repeat:no-repeat;background-size:contain;background-position:center bottom;filter:drop-shadow(0 16px 24px #000c);pointer-events:none;will-change:transform}
+.nfs-real-car.blue{left:-7%;background-image:linear-gradient(90deg,#06101c00 0%,#06101c00 70%,#06101c55 100%),url("https://images.pexels.com/photos/18285527/pexels-photo-18285527.jpeg?auto=compress&cs=tinysrgb&w=1400");animation:nfsPhotoBlue 12s ease-in-out infinite alternate}
+.nfs-real-car.red{right:-9%;background-image:linear-gradient(90deg,#06101c66 0%,#06101c00 35%,#06101c00 100%),url("https://images.pexels.com/photos/5733734/pexels-photo-5733734.jpeg?auto=compress&cs=tinysrgb&w=1400");animation:nfsPhotoRed 13s ease-in-out infinite alternate}
+@keyframes nfsPhotoBlue{from{transform:translate3d(-2%,0,0) scale(.94)}to{transform:translate3d(8%,-3%,0) scale(1.04)}}
+@keyframes nfsPhotoRed{from{transform:translate3d(3%,0,0) scale(.94)}to{transform:translate3d(-8%,-2%,0) scale(1.04)}}
+#nfs-startup .nfs-startup-content{z-index:30}
+@media(max-width:650px){.nfs-real-car{width:94vw;height:38vh;bottom:2%;opacity:.72}.nfs-real-car.blue{left:-30%;bottom:5%}.nfs-real-car.red{right:-30%;bottom:0}.nfs-startup-content{padding-top:22px;padding-bottom:30vh}.nfs-race-track{bottom:-38%;height:55%}}
+@media(prefers-reduced-motion:reduce){.nfs-real-car{animation:none!important}}
+
 /* Subtle animated racing cars behind the welcome panel */
 .nfs-race-scene{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;perspective:700px}
 .nfs-race-track{position:absolute;left:-20%;right:-20%;bottom:-32%;height:72%;transform:rotateX(62deg);background:repeating-linear-gradient(90deg,transparent 0 13%,#9bdfff16 13.15% 13.35%,transparent 13.5% 26%),linear-gradient(180deg,transparent,#07101ddd);border-top:1px solid #2abfff25}
@@ -128,7 +142,7 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
 </head>
 <body>
 <section id="nfs-startup" aria-label="NFSpeed welcome screen">
-  <div class="nfs-race-scene" aria-hidden="true"><div class="nfs-race-track"></div><div class="nfs-speedline one"></div><div class="nfs-speedline two"></div><div class="nfs-race-car blue"><i class="wheel w1"></i><i class="wheel w2"></i><i class="beam"></i></div><div class="nfs-race-car red"><i class="wheel w1"></i><i class="wheel w2"></i><i class="beam"></i></div></div><div class="nfs-startup-glow"></div><div class="nfs-light left"></div><div class="nfs-light right"></div>
+  <div class="nfs-race-scene" aria-hidden="true"><div class="nfs-race-track"></div><div class="nfs-speedline one"></div><div class="nfs-speedline two"></div><div class="nfs-real-car blue" aria-hidden="true"></div><div class="nfs-real-car red" aria-hidden="true"></div></div><div class="nfs-startup-glow"></div><div class="nfs-light left"></div><div class="nfs-light right"></div>
   <div class="nfs-startup-content">
     <div class="nfs-startup-kicker">NFSPEED PERFORMANCE SYSTEM</div>
     <div class="nfs-plate"><div class="nfs-plate-name">NFSPEED <span>| YR</span></div><div class="nfs-plate-sub">CREATOR RACING DIVISION</div></div>
