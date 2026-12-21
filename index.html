@@ -190,26 +190,157 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
 @media(max-width:650px){.nfs-gauge{top:46%;width:clamp(112px,34vw,165px);border-width:7px}.nfs-gauge-left{left:-3%}.nfs-gauge-right{right:-3%}.nfs-center-stack{top:50%;width:31vw}.nfs-screen{height:58px}.nfs-dash-top{top:37%;height:14%}.nfs-dash-lower{height:52%;bottom:-20%}}
 @media(prefers-reduced-motion:reduce){.nfs-dashboard *{animation:none!important}}
 
+
+/* NFSPEED STARTUP V2 — cinematic BMW-inspired arrival and cockpit */
+#nfs-startup{position:fixed;inset:0;z-index:9999;display:block;overflow:hidden;background:#030407;color:#f5f7fb;font-family:Inter,Arial,sans-serif;isolation:isolate;opacity:1;visibility:visible;transition:opacity .7s ease,visibility .7s ease}
+#nfs-startup.hide{opacity:0;visibility:hidden;pointer-events:none}
+#nfs-startup *{box-sizing:border-box}
+.nfs-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s ease,visibility .8s ease}
+.nfs-stage.active{opacity:1;visibility:visible;pointer-events:auto}
+.nfs-arrival{background:#050608}
+.nfs-car-photo{position:absolute;inset:0;background-image:url("https://images.pexels.com/photos/3581833/pexels-photo-3581833.jpeg?auto=compress&cs=tinysrgb&w=1920");background-size:cover;background-position:center 54%;transform:scale(1.035);filter:brightness(.68) contrast(1.12) saturate(.78);animation:nfsCarReveal 12s ease-in-out infinite alternate;will-change:transform}
+@keyframes nfsCarReveal{from{transform:scale(1.035) translateY(0)}to{transform:scale(1.12) translateY(-1.5%)}}
+.nfs-arrival-shade{position:absolute;inset:0;background:linear-gradient(90deg,#030407e8 0%,#030407a8 34%,#03040738 72%,#0304078c 100%),linear-gradient(0deg,#020307 0%,transparent 42%,#02030766 100%)}
+.nfs-arrival-lines{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 0 48%,#ff17351a 49%,transparent 50%),repeating-linear-gradient(0deg,transparent 0 72px,#ffffff08 73px,#ffffff08 74px,transparent 75px);mask-image:linear-gradient(90deg,black,transparent 95%)}
+.nfs-arrival-copy{position:relative;z-index:2;width:min(92vw,720px);margin-left:clamp(0px,7vw,110px);margin-right:auto;padding:36px 24px}
+.nfs-overline{display:flex;align-items:center;gap:10px;color:#ff526b;font:700 10px Orbitron,sans-serif;letter-spacing:3px;text-transform:uppercase}
+.nfs-overline>span{width:24px;height:2px;background:#ff294d;box-shadow:0 0 12px #ff294d}
+.nfs-arrival-title{font:900 clamp(28px,6vw,64px)/1.04 Orbitron,sans-serif;letter-spacing:-1.5px;margin-top:28px;text-shadow:0 5px 24px #000}
+.nfs-arrival-title b{color:#ff304f;text-shadow:0 0 22px #ff244866}
+.nfs-arrival-sub{margin-top:12px;color:#b7c0cc;font:600 11px Rajdhani,sans-serif;letter-spacing:4px}
+.nfs-plate-button{display:flex;position:relative;flex-direction:column;align-items:center;justify-content:center;width:min(100%,420px);min-height:104px;margin:34px 0 0;padding:15px 22px 12px;border:2px solid #c5cbd2;border-radius:7px;background:linear-gradient(145deg,#f0f2f4 0%,#aeb6bf 8%,#e2e5e8 18%,#7e8995 20%,#18202a 22%,#080d13 78%,#303944 100%);color:#f7f9fc;box-shadow:0 0 0 4px #07090d,0 0 0 6px #c02a40,0 0 32px #ff244955,inset 0 1px 8px #fff8;transform:perspective(600px) rotateX(2deg);cursor:pointer;transition:transform .25s,box-shadow .25s}
+.nfs-plate-button:active{transform:perspective(600px) rotateX(2deg) scale(.97)}
+.nfs-plate-button:hover{box-shadow:0 0 0 4px #07090d,0 0 0 6px #ff304f,0 0 42px #ff244988,inset 0 1px 8px #fff8}
+.nfs-plate-screw{position:absolute;top:10px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#68717a 60%,#171d24);box-shadow:0 0 3px #000}
+.nfs-plate-screw.left{left:10px}.nfs-plate-screw.right{right:10px}
+.nfs-plate-name{font:900 clamp(25px,6vw,42px)/1 Orbitron,sans-serif;letter-spacing:1px;text-shadow:0 2px 3px #000,0 0 12px #fff4}
+.nfs-plate-name i{font-style:normal;color:#ff526b;text-shadow:0 0 12px #ff173f}
+.nfs-plate-sub{margin-top:7px;font:800 8px Orbitron,sans-serif;letter-spacing:4px;color:#b6c2d0}
+.nfs-plate-touch{display:flex;gap:9px;align-items:center;margin-top:10px;font:700 8px Orbitron,sans-serif;letter-spacing:2px;color:#ff7185}
+.nfs-plate-touch b{font-size:15px;animation:nfsArrow 1.2s ease-in-out infinite}
+@keyframes nfsArrow{50%{transform:translateX(5px)}}
+.nfs-arrival-foot{display:flex;justify-content:space-between;width:min(100%,420px);margin-top:22px;color:#8793a1;font:700 8px Orbitron,sans-serif;letter-spacing:1.8px}
+.nfs-headlight-flare{position:absolute;right:4%;bottom:15%;width:42vw;height:3px;background:linear-gradient(90deg,transparent,#fff8,#ff2449,transparent);filter:blur(5px);box-shadow:0 0 25px #ff1e48;opacity:.65;transform:rotate(-4deg)}
+.nfs-skip{position:absolute;z-index:30;right:max(18px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;border:1px solid #ffffff55;border-radius:30px;background:#07090bb8;color:#f5f7fa;padding:11px 15px;font:700 9px Orbitron,sans-serif;letter-spacing:1.5px;backdrop-filter:blur(12px)}
+.nfs-skip span{color:#ff536c;font-size:15px}
+.nfs-cockpit-stage{background:radial-gradient(ellipse at 50% 42%,#252b34 0%,#080b10 60%,#020305 100%)}
+.nfs-cockpit-backdrop{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#03060c 0%,#0b1119 42%,#020407 100%)}
+.nfs-windshield{position:absolute;inset:0 4% 48%;border:2px solid #414a54;border-bottom:0;border-radius:48% 48% 4% 4% / 18% 18% 0 0;background:linear-gradient(180deg,#111c2a 0%,#060a11 75%);box-shadow:inset 0 0 70px #000,0 0 22px #ff24351c;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.nfs-windshield-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#ff29451e,transparent 62%),linear-gradient(90deg,#ff24340a,transparent 25% 75%,#ff24340a)}
+.nfs-dash-top{position:absolute;top:37%;left:-5%;width:110%;height:18%;border-radius:48% 48% 10% 10%;background:linear-gradient(180deg,#505761,#151a20 14%,#06090e 80%);border-top:2px solid #9aa3ad55;box-shadow:0 -9px 32px #000,inset 0 7px 15px #fff1}
+.nfs-dash-top span{position:absolute;top:20%;width:18%;height:4px;border-radius:50%;background:#ff284c;filter:blur(6px);opacity:.7}
+.nfs-dash-top span:nth-child(1){left:12%}.nfs-dash-top span:nth-child(2){left:41%;background:#fff}.nfs-dash-top span:nth-child(3){right:12%}
+.nfs-gauge{position:absolute;top:43%;width:clamp(116px,25vw,240px);aspect-ratio:1;border-radius:50%;border:9px solid #10151b;background:radial-gradient(circle,#18202a 0 55%,#05070a 57%);box-shadow:0 0 0 2px #6b747e66,0 0 22px #ff254344,inset 0 0 22px #000;display:grid;place-items:center}
+.nfs-gauge:before{content:"";position:absolute;inset:8px;border-radius:50%;border:3px solid #ff3455;box-shadow:0 0 13px #ff254e,inset 0 0 12px #ff244a55;opacity:.8}
+.nfs-gauge-left{left:5%}.nfs-gauge-right{right:5%}
+.nfs-gauge-face{position:relative;width:72%;height:72%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e8edf3;text-shadow:0 0 8px #ff3858}
+.nfs-gauge-face b{font:700 10px Orbitron,sans-serif;letter-spacing:3px;color:#ff6b80}
+.nfs-gauge-face strong{font:600 11px Rajdhani,sans-serif;letter-spacing:2px;margin-top:9px}
+.nfs-gauge-face i{position:absolute;width:42%;height:2px;background:#ff526d;left:50%;top:50%;transform-origin:left center;transform:rotate(-34deg);box-shadow:0 0 8px #ff355d}
+.nfs-gauge-ticks{position:absolute;inset:18px;border-radius:50%;border:1px dashed #c1cad355}
+.nfs-center-stack{position:absolute;top:47%;left:50%;transform:translateX(-50%);width:clamp(110px,21vw,210px);display:flex;flex-direction:column;align-items:center;gap:8px}
+.nfs-vent{width:100%;height:16px;border:1px solid #66717d88;border-radius:5px;background:linear-gradient(#151c25,#05080c);display:flex;justify-content:space-evenly;align-items:center;box-shadow:0 0 10px #000}
+.nfs-vent i{width:2px;height:8px;background:#9ba5af;box-shadow:0 0 4px #ff3a58}
+.nfs-screen{width:86%;height:65px;border:4px solid #303944;border-radius:7px;background:radial-gradient(ellipse at 50% 20%,#35121d,#030609 75%);box-shadow:0 0 14px #ff254755,inset 0 0 16px #000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#f0e9ed}
+.nfs-screen span{font:800 11px Orbitron,sans-serif;letter-spacing:2px;text-shadow:0 0 8px #ff355d}
+.nfs-screen b{font:700 7px Orbitron,sans-serif;letter-spacing:2px;color:#ff7084}
+.nfs-screen small{font:600 7px Orbitron,sans-serif;letter-spacing:1px;color:#a5aeb8}
+.nfs-controls{display:flex;gap:10px}.nfs-controls i{width:15px;height:15px;border-radius:50%;border:2px solid #71818e;background:radial-gradient(circle at 35% 30%,#465867,#080d13);box-shadow:0 0 7px #ff355d55}
+.nfs-dash-lower{position:absolute;left:-10%;right:-10%;bottom:-24%;height:58%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#39424c 0%,#0b1017 12%,#030609 62%);border-top:3px solid #66717c;box-shadow:0 -12px 30px #000,inset 0 10px 25px #fff1}
+.nfs-cockpit-vignette{position:absolute;inset:0;background:linear-gradient(180deg,#0006,transparent 25% 62%,#000b),radial-gradient(ellipse at 50% 52%,transparent 25%,#0008 100%);pointer-events:none}
+.nfs-cockpit-content{position:relative;z-index:3;width:min(92vw,520px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:clamp(76px,12vh,110px) 16px max(26px,env(safe-area-inset-bottom))}
+.nfs-cockpit-heading h2{margin:13px 0 5px;font:800 clamp(19px,4vw,28px) Orbitron,sans-serif;letter-spacing:1px;text-shadow:0 3px 18px #000}
+.nfs-cockpit-heading h2 b{color:#ff405e}
+.nfs-cockpit-heading p{margin:0;color:#aab4c0;font-size:11px;letter-spacing:.4px}
+.nfs-fingerprint{position:relative;display:grid;place-items:center;width:82px;height:82px;margin-top:clamp(34px,8vh,70px);border:1px solid #ff4b66;border-radius:50%;background:radial-gradient(circle,#40131f,#090b10 72%);color:#ff6c82;box-shadow:0 0 0 7px #ff355d12,0 0 28px #ff244455,inset 0 0 18px #ff244422;overflow:hidden;cursor:pointer;transition:.3s}
+.nfs-fingerprint svg{width:43px;height:43px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nfs-fingerprint-ring{position:absolute;inset:-8px;border:1px solid #ff526b77;border-radius:50%;animation:nfsFingerPulse 2.2s ease-out infinite}
+@keyframes nfsFingerPulse{0%{transform:scale(.82);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+.nfs-scan-line{position:absolute;left:12px;right:12px;top:50%;height:2px;background:#ffb4c0;box-shadow:0 0 12px #ff244e;opacity:0}
+.nfs-fingerprint.scanning .nfs-scan-line{opacity:1;animation:nfsScan 1.15s ease-in-out infinite alternate}
+@keyframes nfsScan{from{transform:translateY(-22px)}to{transform:translateY(22px)}}
+.nfs-fingerprint.unlocked{color:#a7ffd9;border-color:#54f2b2;box-shadow:0 0 0 7px #54f2b21a,0 0 32px #54f2b266,inset 0 0 20px #54f2b222}
+.nfs-fingerprint.unlocked .nfs-fingerprint-ring{border-color:#54f2b2}
+.nfs-auth-status{margin-top:13px;color:#ff8294;font:700 9px Orbitron,sans-serif;letter-spacing:2px;text-shadow:0 0 12px #ff244455}
+.nfs-auth-status.unlocked{color:#7bf0ba;text-shadow:0 0 12px #54f2b277}
+.nfs-engine-button{display:flex;align-items:center;justify-content:center;gap:12px;width:min(82vw,280px);min-height:60px;margin-top:clamp(22px,4vh,34px);border:1px solid #7a8793;border-radius:8px;background:linear-gradient(145deg,#303943,#080c11 55%,#252c34);color:#f6f8fa;box-shadow:0 0 0 3px #080a0e,0 0 0 4px #ff3455,0 0 22px #ff244455,inset 0 1px 9px #fff3;font:800 12px Orbitron,sans-serif;letter-spacing:2px;opacity:.4;filter:grayscale(.6);cursor:not-allowed;transition:opacity .35s,filter .35s,transform .2s,box-shadow .2s}
+.nfs-engine-button.ready{opacity:1;filter:none;cursor:pointer;animation:nfsReadyPulse 2s ease-in-out infinite}
+@keyframes nfsReadyPulse{50%{box-shadow:0 0 0 3px #080a0e,0 0 0 4px #ff3455,0 0 30px #ff244488,inset 0 1px 9px #fff3}}
+.nfs-engine-button:active{transform:scale(.97)}
+.nfs-engine-button:disabled{pointer-events:none}
+.nfs-engine-icon{font-size:23px;color:#ff6178;text-shadow:0 0 12px #ff2444}
+.nfs-engine-label b{color:#ff7186}
+.nfs-ignition-hint{margin-top:11px;color:#83909e;font:700 8px Orbitron,sans-serif;letter-spacing:2px}
+.nfs-cockpit-footer{display:flex;justify-content:space-between;width:100%;margin-top:auto;padding-top:18px;color:#8a96a3;font:700 8px Orbitron,sans-serif;letter-spacing:1.5px}
+#nfs-startup.igniting .nfs-cockpit-stage{animation:nfsIgnitionFlash .9s ease forwards}
+#nfs-startup.igniting .nfs-engine-button{animation:none;box-shadow:0 0 0 5px #fff2,0 0 55px #ff274f,0 0 110px #ff274f99}
+@keyframes nfsIgnitionFlash{0%{filter:brightness(1)}30%{filter:brightness(2.1)}100%{filter:brightness(1.7);opacity:0}}
+#nfs-startup .nfs-stage.active.nfs-arrival .nfs-arrival-copy{animation:nfsArrivalIn 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes nfsArrivalIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.nfs-car-photo{background-position:56% center;filter:brightness(.62) contrast(1.13) saturate(.78)}.nfs-arrival-copy{margin:0;padding:70px 20px 28px;align-self:end;width:100%}.nfs-arrival-title{font-size:clamp(27px,8vw,42px);margin-top:19px}.nfs-arrival-sub{font-size:9px;letter-spacing:2.5px}.nfs-plate-button{margin-top:24px;min-height:96px;width:min(100%,390px)}.nfs-plate-name{font-size:clamp(24px,7.2vw,36px)}.nfs-arrival-foot{margin-top:17px;font-size:7px}.nfs-cockpit-content{padding-top:max(68px,10vh);padding-bottom:max(22px,env(safe-area-inset-bottom))}.nfs-cockpit-heading h2{font-size:19px}.nfs-cockpit-heading p{font-size:10px}.nfs-fingerprint{margin-top:clamp(30px,6vh,54px);width:74px;height:74px}.nfs-engine-button{margin-top:22px;min-height:56px}.nfs-dash-top{top:37%;height:15%}.nfs-gauge{top:44%;width:clamp(102px,32vw,145px);border-width:6px}.nfs-gauge-left{left:-4%}.nfs-gauge-right{right:-4%}.nfs-center-stack{top:48%;width:29vw}.nfs-screen{height:54px}.nfs-dash-lower{height:53%;bottom:-20%}.nfs-cockpit-footer{font-size:7px}}
+@media(max-height:680px){.nfs-cockpit-content{padding-top:66px}.nfs-fingerprint{margin-top:18px;width:66px;height:66px}.nfs-engine-button{margin-top:15px;min-height:50px}.nfs-cockpit-heading p{display:none}.nfs-ignition-hint{margin-top:7px}}
+@media(prefers-reduced-motion:reduce){#nfs-startup *,#nfs-startup *:before,#nfs-startup *:after{animation:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
-<section id="nfs-startup" aria-label="NFSpeed welcome screen">
-  <div class="nfs-race-scene" aria-hidden="true"><div class="nfs-race-track"></div><div class="nfs-speedline one"></div><div class="nfs-speedline two"></div><div class="nfs-dashboard" aria-hidden="true">
-  <div class="nfs-windshield"><div class="nfs-windshield-glow"></div></div>
-  <div class="nfs-dash-top"><span></span><span></span><span></span></div>
-  <div class="nfs-gauge nfs-gauge-left"><div class="nfs-gauge-ticks"></div><div class="nfs-gauge-face"><b>RPM</b><strong>0  2  4  6  8</strong><i></i></div></div>
-  <div class="nfs-gauge nfs-gauge-right"><div class="nfs-gauge-ticks"></div><div class="nfs-gauge-face"><b>KM/H</b><strong>0  80  160  240</strong><i></i></div></div>
-  <div class="nfs-center-stack"><div class="nfs-vent"><i></i><i></i><i></i><i></i><i></i></div><div class="nfs-screen"><span>NFSPEED</span><b>DRIVE MODE</b><small>SYSTEM READY</small></div><div class="nfs-controls"><i></i><i></i><i></i></div></div>
-  <div class="nfs-dash-lower"></div>
-</div></div><div class="nfs-startup-glow"></div><div class="nfs-light left"></div><div class="nfs-light right"></div>
-  <div class="nfs-startup-content">
-    <div class="nfs-startup-kicker">NFSPEED PERFORMANCE SYSTEM</div>
-    <div class="nfs-plate"><div class="nfs-plate-name">NFSPEED <span>| YR</span></div><div class="nfs-plate-sub">CREATOR RACING DIVISION</div></div>
-    <div class="nfs-welcome">WELCOME</div>
-    <div class="nfs-start-caption">YOUR JOURNEY STARTS HERE · READY TO RACE?</div>
-    <button id="nfs-engine-start" type="button" aria-label="Engine start"><span class="nfs-button-label">ENGINE<br>START</span></button>
-    <div class="nfs-start-hint">TAP TO IGNITE YOUR CREATOR HQ</div>
+<section id="nfs-startup" aria-label="NFSpeed startup experience">
+  <button class="nfs-skip" id="nfs-skip" type="button">SKIP INTRO <span aria-hidden="true">↗</span></button>
+
+  <div class="nfs-stage nfs-arrival active" id="nfs-arrival">
+    <div class="nfs-car-photo" role="img" aria-label="Black BMW M4 front view in a dark garage"></div>
+    <div class="nfs-arrival-shade"></div>
+    <div class="nfs-arrival-lines" aria-hidden="true"></div>
+    <div class="nfs-arrival-copy">
+      <div class="nfs-overline"><span></span> NFSPEED PERFORMANCE SYSTEM</div>
+      <div class="nfs-arrival-title">BUILT TO <b>CREATE.</b></div>
+      <div class="nfs-arrival-sub">WELCOME TO YOUR CREATOR HQ</div>
+      <button class="nfs-plate nfs-plate-button" id="nfs-enter-cockpit" type="button" aria-label="Touch the NFSPEED YR number plate to enter the cockpit">
+        <span class="nfs-plate-screw left"></span><span class="nfs-plate-screw right"></span>
+        <span class="nfs-plate-name">NFSPEED <i>| YR</i></span>
+        <span class="nfs-plate-sub">CREATOR RACING DIVISION</span>
+        <span class="nfs-plate-touch">TOUCH TO ENTER <b>→</b></span>
+      </button>
+      <div class="nfs-arrival-foot"><span>BMW M-INSPIRED EXPERIENCE</span><span>01 / 02</span></div>
+    </div>
+    <div class="nfs-headlight-flare" aria-hidden="true"></div>
   </div>
+
+  <div class="nfs-stage nfs-cockpit-stage" id="nfs-cockpit">
+    <div class="nfs-cockpit-backdrop" aria-hidden="true">
+      <div class="nfs-windshield"><div class="nfs-windshield-glow"></div></div>
+      <div class="nfs-dash-top"><span></span><span></span><span></span></div>
+      <div class="nfs-gauge nfs-gauge-left"><div class="nfs-gauge-ticks"></div><div class="nfs-gauge-face"><b>RPM</b><strong>0  2  4  6  8</strong><i></i></div></div>
+      <div class="nfs-gauge nfs-gauge-right"><div class="nfs-gauge-ticks"></div><div class="nfs-gauge-face"><b>KM/H</b><strong>0  80  160  240</strong><i></i></div></div>
+      <div class="nfs-center-stack">
+        <div class="nfs-vent"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="nfs-screen"><span>NFSPEED</span><b>DRIVE MODE</b><small id="nfs-system-status">SYSTEM LOCKED</small></div>
+        <div class="nfs-controls"><i></i><i></i><i></i></div>
+      </div>
+      <div class="nfs-dash-lower"></div>
+    </div>
+    <div class="nfs-cockpit-vignette"></div>
+    <div class="nfs-cockpit-content">
+      <div class="nfs-cockpit-heading">
+        <span class="nfs-overline"><span></span> DRIVER IDENTIFICATION</span>
+        <h2>WELCOME, <b>DRIVER.</b></h2>
+        <p>Authenticate to activate your performance system.</p>
+      </div>
+      <button class="nfs-fingerprint" id="nfs-fingerprint" type="button" aria-label="Touch fingerprint sensor to unlock">
+        <span class="nfs-fingerprint-ring"></span>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 9c-13 0-23 10-23 23m46 0C55 19 45 9 32 9M15 33c0-10 7-17 17-17s17 7 17 17c0 9-2 16-6 23M22 34c0-6 4-10 10-10s10 4 10 10c0 8-1 14-4 20M29 35c0-2 1-3 3-3s3 1 3 3c0 9-1 15-3 20M9 36c0 9-2 15-5 20m17-2c2-6 3-12 3-18m28-1c0 7-1 13-4 19" /></svg>
+        <span class="nfs-scan-line"></span>
+      </button>
+      <div class="nfs-auth-status" id="nfs-auth-status">TOUCH SENSOR TO UNLOCK</div>
+      <button class="nfs-engine-button" id="nfs-engine-start" type="button" disabled>
+        <span class="nfs-engine-icon" aria-hidden="true">⏻</span>
+        <span class="nfs-engine-label">ENGINE <b>START</b></span>
+      </button>
+      <div class="nfs-ignition-hint" id="nfs-ignition-hint">IGNITION SYSTEM STANDBY</div>
+      <div class="nfs-cockpit-footer"><span>MPower-inspired cockpit</span><span>02 / 02</span></div>
+    </div>
+  </div>
+  <div class="nfs-startup-grain" aria-hidden="true"></div>
 </section>
 <div class="app">
 <aside class="sidebar"><div class="brand"><div class="brand-mark">N</div><div>NFSPEED<small>CREATOR HQ</small></div></div><div class="side-label">WORKSPACE</div><nav class="navlist" id="sideNav">
@@ -247,198 +378,130 @@ function fmt(n){return Number(n||0).toLocaleString('en-US')}
 function go(page){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if($('#pageTitle'))$('#pageTitle').textContent=({home:'100-Day Challenge Is',content:'Content HQ',data:'Performance Data',goals:'The 100-Day Challenge',ai:'AI Command Center'})[page]||'NFSpeed Creator HQ';if(page==='content')renderContent();if(page==='data')fillMetrics();if(page==='goals')renderGoals();window.scrollTo({top:0,behavior:'smooth'})}
 $$('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 function renderHome(){const m=state.metrics;$('#homeViews').textContent=fmt(m.views);$('#homeSubs').textContent=fmt(m.subs);$('#homeLikes').textContent=fmt(m.likes);$('#homeVideos').textContent=fmt(m.videos)}
-function fillMetrics(){['views','subs','likes','videos'].forEach(k=>$('#metric'+k[0].toUpperCase()+k.slice(1)).value=state.metrics[k]||0);$('#avgViews').textContent=fmt(state.metrics.videos?Math.round(state.metrics.views/state.metrics.videos):0);$('#likeRate').textContent=state.metrics.views?(state.metrics.likes/state.metrics.views*100).toFixed(2)+'%':'—';$('#subCount').textContent=fmt(state.metrics.subs)}
-function saveMetrics(){['views','subs','likes','videos'].forEach(k=>state.metrics[k]=Math.max(0,Number($('#metric'+k[0].toUpperCase()+k.slice(1)).value)||0));save();fillMetrics();toast('Channel metrics saved')}
-$('#saveMetrics').onclick=saveMetrics;$('#saveMetrics2').onclick=saveMetrics;
-let tab='ideas';$('#contentTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;$$('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));renderContent()});
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderContent(){const cfg={ideas:{title:'Ideas Vault',hint:'Capture your next car-edit concept before it disappears.',fields:[['title','IDEA TITLE','text','e.g. BMW M4 — night drive beat sync'],['notes','CONCEPT / AUDIO / NOTES','textarea','Describe the edit, song or reference…']]},production:{title:'Production Planner',hint:'Move ideas through your editing workflow.',fields:[['title','VIDEO / EDIT TITLE','text','e.g. Audi R8 cinematic edit'],['notes','EDITING NOTES','textarea','Clips, effects, transitions, beat markers…']]},schedule:{title:'Upload Schedule',hint:'Plan upcoming Shorts and keep a simple release calendar.',fields:[['title','VIDEO TITLE','text','Short title or working title'],['date','PLANNED DATE','date',''],['notes','NOTES','textarea','Caption, audio, hashtags…']]},published:{title:'Published Videos',hint:'Keep a record of videos you have released.',fields:[['title','VIDEO TITLE','text','Published Short title'],['url','YOUTUBE LINK','url','https://youtube.com/shorts/…'],['date','PUBLISH DATE','date','']]}}[tab];const list=state[tab]||[];let fields=cfg.fields.map(([id,label,type,ph])=>'<label class="field">'+label+(type==='textarea'?'<textarea id="new-'+id+'" rows="2" placeholder="'+ph+'"></textarea>':'<input id="new-'+id+'" type="'+type+'" placeholder="'+ph+'">')+'</label>').join('');$('#contentPanel').innerHTML='<div class="panel"><h3>'+cfg.title+'</h3><p class="muted">'+cfg.hint+'</p><div class="formgrid">'+fields+'</div><div class="form-actions"><button class="btn" id="addItem">＋ ADD TO '+tab.toUpperCase()+'</button></div></div><div class="section-head"><div><div class="eyebrow">YOUR RECORDS</div><h3>'+cfg.title+' · '+list.length+'</h3></div></div><div class="item-list" id="itemList"></div>';const box=$('#itemList');if(!list.length)box.innerHTML='<div class="empty">Nothing here yet. Add your first item above.</div>';else box.innerHTML=list.map((it,i)=>'<div class="item"><div><h4>'+esc(it.title||'Untitled')+'</h4><p>'+esc([it.date,it.url,it.notes].filter(Boolean).join(' · '))+'</p></div><div class="item-actions">'+(tab==='ideas'?'<button class="btn secondary small" data-promote="'+i+'">PLAN IT</button>':'')+'<button class="btn danger small" data-delete="'+i+'">DELETE</button></div></div>').join('');$('#addItem').onclick=()=>{const obj={};cfg.fields.forEach(([id])=>obj[id]=$('#new-'+id).value.trim());if(!obj.title){toast('Add a title first');return}state[tab].unshift(obj);save();renderContent();toast('Added to '+cfg.title)};box.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Delete this record?')){state[tab].splice(Number(b.dataset.delete),1);save();renderContent();toast('Record deleted')}});box.querySelectorAll('[data-promote]').forEach(b=>b.onclick=()=>{const it=state.ideas.splice(Number(b.dataset.promote),1)[0];state.production.unshift({...it,status:'Planned'});save();renderContent();toast('Moved to Production Planner')})}
-const stages=[{name:'Newborn',range:'DAYS 1–15',views:'5K–10K views',subs:'+5 subscribers',icon:'🌱',start:1,end:15},{name:'Keep Pushing',range:'DAYS 16–30',views:'50K+ views',subs:'+50 subscribers',icon:'💪',start:16,end:30},{name:'Beginning of a New Era',range:'DAYS 31–50',views:'200K views',subs:'+250 subscribers',icon:'🌅',start:31,end:50},{name:'New Era',range:'DAYS 51–80',views:'500K views',subs:'+500 subscribers',icon:'⚡',start:51,end:80},{name:'Last Dance',range:'DAYS 81–100',views:'1M views',subs:'+1,000 subscribers',icon:'👑',start:81,end:100}];
-function renderGoals(){const d=Math.max(1,Math.min(100,Number(state.day)||1));state.day=d;$('#dayInput').value=d;$('#dayNumber').textContent=d;$('#challengeDay').textContent='DAY '+d+' / 100';$('#stages').innerHTML=stages.map((s,i)=>'<div class="stage '+(d>=s.start&&d<=s.end?'current':'')+'"><div class="stage-symbol">'+s.icon+'</div><div><h4>'+s.name+'</h4><p>'+s.range+' · '+(d>s.end?'Stage passed':d>=s.start?'CURRENT STAGE':'Upcoming stage')+'</p></div><div class="target">'+s.views+'<br>'+s.subs+'</div></div>').join('');$('#checkOptions').querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.kind===state.selectedKind));$('#checkHistory').innerHTML=state.checkins.length?state.checkins.slice(0,12).map(c=>'<div class="history-row"><b>DAY '+c.day+' · '+esc(c.kind)+'</b> — '+esc(c.notes||'No notes')+'</div>').join(''):'<div class="empty">Your check-ins will appear here.</div>'}
-$('#setDay').onclick=()=>{state.day=Math.max(1,Math.min(100,Number($('#dayInput').value)||1));save();renderGoals();toast('Challenge day updated')};
-$('#checkOptions').addEventListener('click',e=>{const b=e.target.closest('[data-kind]');if(!b)return;state.selectedKind=b.dataset.kind;renderGoals()});
-$('#saveCheckin').onclick=()=>{state.checkins.unshift({day:state.day,kind:state.selectedKind,notes:$('#checkNotes').value.trim(),date:new Date().toISOString().slice(0,10)});$('#checkNotes').value='';save();renderGoals();toast('Daily check-in saved')};
-function reply(q){q=q.toLowerCase();if(/idea|video|content/.test(q))return 'Try a 15–20 second car edit: start with a strong 1-second hook, build 3–4 clean beat cuts, use one speed ramp, then finish on the strongest car angle. BMW M4, Audi R8 and night-drive themes fit your channel.';if(/capcut|edit|effect|transition/.test(q))return 'Since CapCut can lag on your phone, build the edit in layers: first arrange clips to the beat, then add only essential transitions, then effects. Preview in lower resolution if available and export at 1080p when ready.';if(/views|zero|growth|subscriber/.test(q))return 'Check the first-second hook, visual clarity and whether the beat-sync payoff arrives quickly. Avoid judging the channel from one upload; compare several Shorts over time and keep improving one skill per edit.';if(/plan|schedule|upload/.test(q))return 'A manageable weekly rhythm: one idea session, two focused editing sessions, one upload when ready, and planned rest. Quality and learning matter more than forcing a daily upload.';if(/hello|hi|hey/.test(q))return 'Hey Yasi! 🏁 What are we building today — a new car edit, a better workflow, or the next challenge milestone?';return 'I can help with car-edit ideas, CapCut workflows, Shorts hooks, upload planning and channel progress. Tell me which part you want to improve and we’ll break it into simple steps.'}
-$('#aiFloatBtn').onclick=()=>{$('#aiPop').classList.toggle('open');if($('#aiPop').classList.contains('open'))$('#aiPopInput').focus()};$('#aiPopClose').onclick=()=>$('#aiPop').classList.remove('open');$('#aiPopForm').onsubmit=e=>{e.preventDefault();const v=$('#aiPopInput').value.trim();if(!v)return;const chat=$('#aiPopChat');chat.insertAdjacentHTML('beforeend','<div class="bubble user">'+esc(v)+'</div><div class="bubble ai">'+esc(reply(v))+'</div>');$('#aiPopInput').value='';chat.scrollTop=chat.scrollHeight};
-$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;const chat=$('#chat');chat.insertAdjacentHTML('beforeend','<div class="bubble user">'+esc(v)+'</div><div class="bubble ai">'+esc(reply(v))+'</div>');$('#chatInput').value='';chat.scrollTop=chat.scrollHeight};
-$('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nfspeed-creator-hq-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
-renderHome();renderGoals();
-
-</script>
-<script type="importmap">
-{
-  "imports": {
-    "firebase/app": "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js",
-    "firebase/ai": "https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js",
-    "firebase/app-check": "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js"
-  }
-}
-</script>
-<script type="module">
-import { initializeApp } from "firebase/app";
-import { getAI, getGenerativeModel, GoogleAIBackend } from "firebase/ai";
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDjNzu8pg1EK-Ch1CXZYoUnfmmXTfcThjI",
-  authDomain: "nfspeed-creator-hq-cf145.firebaseapp.com",
-  projectId: "nfspeed-creator-hq-cf145",
-  storageBucket: "nfspeed-creator-hq-cf145.firebasestorage.app",
-  messagingSenderId: "175260089897",
-  appId: "1:175260089897:web:5540eddcd41bcd36f02638"
-};
-const RECAPTCHA_SITE_KEY = "6LeuC00uAAAAAE5WlT0cwSBHVavHrHhM4Pm1TXnw";
-const SYSTEM_GUIDANCE = `You are NFSpeed AI, the creator co-pilot inside NFSpeed Creator HQ for the YouTube channel NFSpeed | YR. Help with car-edit ideas, fast-paced beat-sync Shorts, CapCut workflows on an Android phone, editing practice, titles/hooks, upload planning, and interpreting channel metrics the user provides. Be encouraging but honest, practical, concise, and beginner-friendly. Never promise views, subscribers, or monetization. Do not claim you can see YouTube Studio or the user's live channel data. You are chat-only: do not claim to save, edit, delete, publish, or change anything in Creator HQ. Ask for confirmation before suggesting any consequential action, and explain that the user must make changes themselves for now.`;
-
-const floatingStatus = document.querySelector(".ai-pop-sub");
-const mainStatus = document.querySelector("#page-ai .ai-head .muted");
-const chatStates = {
-  floating: { history: [], box: document.getElementById("aiPopChat"), input: document.getElementById("aiPopInput"), form: document.getElementById("aiPopForm") },
-  command: { history: [], box: document.getElementById("chat"), input: document.getElementById("chatInput"), form: document.getElementById("chatForm") }
-};
-let model = null;
-let ready = false;
-
-function setStatus(message) {
-  if (floatingStatus) floatingStatus.textContent = message;
-  if (mainStatus) mainStatus.textContent = message;
-}
-function addBubble(box, text, kind) {
-  const bubble = document.createElement("div");
-  bubble.className = "bubble " + kind;
-  bubble.textContent = text;
-  box.appendChild(bubble);
-  box.scrollTop = box.scrollHeight;
-  return bubble;
-}
-function explainError(error) {
-  const raw = String(error?.message || error || "");
-  if (/app.?check|403|attest|recaptcha/i.test(raw)) return "App Check could not verify this website yet. Please check that the reCAPTCHA key registered in Firebase matches the site key in the app, and that this GitHub Pages domain is allowed.";
-  if (/GEMINI_DEVELOPER_OVERLOADED|developer api is overloaded|temporarily overloaded/i.test(raw)) return "Google Gemini is temporarily overloaded. This is a provider-capacity issue, not proof that your usage quota is exhausted. Please wait a little and try again; no billing change is needed for this error.";
-  if (/quota|resource_exhausted/i.test(raw)) return "Gemini reported a usage-quota limit. Please wait for the quota window to reset and check your Google AI / Firebase usage limits. Do not enable billing unless you have reviewed the limits and costs.";
-  if (/429/i.test(raw)) return "Gemini temporarily rejected the request (HTTP 429). This may be temporary rate limiting or service load; wait briefly and try again.";
-  if (/api.?key|permission|unauthorized|401/i.test(raw)) return "Firebase could not authorize the Gemini request. Please check the Firebase AI Logic setup and project configuration.";
-  return "I couldn't reach Gemini just now. Check your internet connection and try again. If it continues, share the error shown in the browser console.";
-}
-async function sendGemini(state, button) {
-  const message = state.input.value.trim();
-  if (!message) return;
-  if (!ready || !model) {
-    addBubble(state.box, "Gemini is still connecting. Please wait a moment and try again.", "ai");
-    return;
-  }
-  state.input.value = "";
-  addBubble(state.box, message, "user");
-  const waiting = addBubble(state.box, "Thinking…", "ai");
-  button.disabled = true;
-  button.textContent = "…";
-  state.history.push({ role: "User", text: message });
-  if (state.history.length > 16) state.history = state.history.slice(-16);
-  const transcript = state.history.map(item => item.role + ": " + item.text).join("\n\n");
-  const prompt = SYSTEM_GUIDANCE + "\n\nConversation so far:\n" + transcript + "\n\nNFSpeed AI:";
-  let result = null;
-  let finalError = null;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      result = await model.generateContent(prompt);
-      finalError = null;
-      break;
-    } catch (error) {
-      finalError = error;
-      const rawError = String(error?.message || error || "");
-      const isTemporaryOverload = /GEMINI_DEVELOPER_OVERLOADED|developer api is overloaded|temporarily overloaded/i.test(rawError);
-      if (!isTemporaryOverload || attempt === 2) break;
-      const waitSeconds = attempt === 0 ? 3 : 6;
-      waiting.textContent = "Gemini is busy right now. Retrying in " + waitSeconds + " seconds… (" + (attempt + 2) + "/3)";
-      await new Promise(resolve => setTimeout(resolve, waitSeconds * 1000));
-    }
-  }
-  try {
-    if (finalError) throw finalError;
-    const answer = result.response.text() || "I couldn't form a response. Please try asking another way.";
-    waiting.textContent = answer;
-    state.history.push({ role: "NFSpeed AI", text: answer });
-    if (state.history.length > 16) state.history = state.history.slice(-16);
-    state.box.scrollTop = state.box.scrollHeight;
-  } catch (error) {
-    console.error("NFSpeed Gemini error:", error);
-    const explanation = explainError(error);
-    const errorCode = String(error?.code || "no-error-code");
-    const errorMessage = String(error?.message || error || "No additional error message");
-    const safeMessage = errorMessage
-      .replace(/AIza[0-9A-Za-z_-]{20,}/g, "[redacted key]")
-      .replace(/6L[a-zA-Z0-9_-]{30,}/g, "[redacted site key]")
-      .replace(/[\r\n\t]+/g, " ")
-      .slice(0, 500);
-    waiting.textContent = explanation + "\\n\\nDiagnostic code: " + errorCode + "\\nDetails: " + safeMessage;
-  } finally {
-    button.disabled = false;
-    button.textContent = "SEND";
-    state.input.focus();
-  }
-}
-
-try {
-  const app = initializeApp(firebaseConfig);
-  initializeAppCheck(app, {
-    provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
-    isTokenAutoRefreshEnabled: true
-  });
-  const ai = getAI(app, { backend: new GoogleAIBackend() });
-  model = getGenerativeModel(ai, { model: "gemini-4-hydrogen" });
-  ready = true;
-  setStatus("GEMINI LIVE · APP CHECK PROTECTED");
-  Object.values(chatStates).forEach(state => {
-    state.form.onsubmit = null;
-    state.form.addEventListener("submit", event => {
-      event.preventDefault();
-      sendGemini(state, state.form.querySelector('button[type="submit"],button'));
-    });
-  });
-} catch (error) {
-  console.error("NFSpeed Firebase initialization error:", error);
-  setStatus("GEMINI CONNECTION NEEDS ATTENTION");
-  Object.values(chatStates).forEach(state => {
-    state.form.addEventListener("submit", event => {
-      event.preventDefault();
-      addBubble(state.box, "Firebase could not initialize. Please refresh the page; if this continues, share the browser console error.", "ai");
-    });
-  });
-}
-</script>
-<script>
+function fillMetrics(){['views','subs','likes','videos'].forEach(k=>$('#me<script>
 (function(){
   const screen=document.getElementById("nfs-startup");
-  const start=document.getElementById("nfs-engine-start");
-  if(!screen||!start)return;
-  start.addEventListener("click",function(){
-    if(start.disabled)return;
-    start.disabled=true;
-    start.textContent="IGNITION SEQUENCE…";
+  const arrival=document.getElementById("nfs-arrival");
+  const cockpit=document.getElementById("nfs-cockpit");
+  const plate=document.getElementById("nfs-enter-cockpit");
+  const fingerprint=document.getElementById("nfs-fingerprint");
+  const authStatus=document.getElementById("nfs-auth-status");
+  const systemStatus=document.getElementById("nfs-system-status");
+  const engine=document.getElementById("nfs-engine-start");
+  const ignitionHint=document.getElementById("nfs-ignition-hint");
+  const skip=document.getElementById("nfs-skip");
+  if(!screen||!arrival||!cockpit||!plate||!fingerprint||!engine||!skip)return;
+
+  const SESSION_KEY="nfspeed_startup_v2_done";
+  let unlocked=false;
+  let ignitionStarted=false;
+
+  function finishStartup(){
+    try{sessionStorage.setItem(SESSION_KEY,"1")}catch(e){}
+    screen.classList.add("hide");
+    window.setTimeout(()=>screen.remove(),800);
+  }
+  try{
+    if(sessionStorage.getItem(SESSION_KEY)==="1"){
+      screen.remove();
+      return;
+    }
+  }catch(e){}
+
+  skip.addEventListener("click",finishStartup);
+
+  plate.addEventListener("click",()=>{
+    if(!arrival.classList.contains("active"))return;
+    arrival.classList.add("leaving");
+    window.setTimeout(()=>{
+      arrival.classList.remove("active","leaving");
+      cockpit.classList.add("active");
+    },420);
+  });
+
+  fingerprint.addEventListener("click",()=>{
+    if(unlocked)return;
+    fingerprint.classList.add("scanning");
+    authStatus.textContent="SCANNING FINGERPRINT…";
+    systemStatus.textContent="AUTHENTICATING";
+    window.setTimeout(()=>{
+      unlocked=true;
+      fingerprint.classList.remove("scanning");
+      fingerprint.classList.add("unlocked");
+      authStatus.textContent="IDENTITY VERIFIED · ACCESS GRANTED";
+      authStatus.classList.add("unlocked");
+      systemStatus.textContent="SYSTEM UNLOCKED";
+      engine.disabled=false;
+      engine.classList.add("ready");
+      ignitionHint.textContent="IGNITION SYSTEM READY";
+    },1450);
+  });
+
+  function playEngineStart(){
+    const AudioContext=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContext)return;
+    const ctx=new AudioContext();
+    const now=ctx.currentTime;
+    const master=ctx.createGain();
+    master.gain.setValueAtTime(.0001,now);
+    master.gain.linearRampToValueAtTime(.34,now+.08);
+    master.gain.exponentialRampToValueAtTime(.0001,now+2.15);
+    master.connect(ctx.destination);
+
+    const low=ctx.createOscillator();
+    const lowGain=ctx.createGain();
+    const lowFilter=ctx.createBiquadFilter();
+    low.type="sawtooth";
+    low.frequency.setValueAtTime(42,now);
+    low.frequency.exponentialRampToValueAtTime(105,now+.38);
+    low.frequency.exponentialRampToValueAtTime(58,now+1.45);
+    lowFilter.type="lowpass";
+    lowFilter.frequency.setValueAtTime(150,now);
+    lowFilter.frequency.linearRampToValueAtTime(420,now+.35);
+    lowFilter.frequency.exponentialRampToValueAtTime(190,now+1.8);
+    lowGain.gain.value=.22;
+    low.connect(lowFilter);lowFilter.connect(lowGain);lowGain.connect(master);
+    low.start(now);low.stop(now+2.2);
+
+    const rev=ctx.createOscillator();
+    const revGain=ctx.createGain();
+    rev.type="triangle";
+    rev.frequency.setValueAtTime(72,now+.12);
+    rev.frequency.exponentialRampToValueAtTime(165,now+.52);
+    rev.frequency.exponentialRampToValueAtTime(92,now+1.5);
+    revGain.gain.setValueAtTime(.0001,now);
+    revGain.gain.linearRampToValueAtTime(.12,now+.18);
+    revGain.gain.exponentialRampToValueAtTime(.0001,now+1.75);
+    rev.connect(revGain);revGain.connect(master);
+    rev.start(now);rev.stop(now+1.8);
+
+    const length=Math.floor(ctx.sampleRate*1.8);
+    const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
+    const data=buffer.getChannelData(0);
+    for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/length,1.5);
+    const noise=ctx.createBufferSource();
+    const noiseFilter=ctx.createBiquadFilter();
+    const noiseGain=ctx.createGain();
+    noise.buffer=buffer;
+    noiseFilter.type="lowpass";noiseFilter.frequency.value=230;
+    noiseGain.gain.setValueAtTime(.0001,now);
+    noiseGain.gain.linearRampToValueAtTime(.16,now+.12);
+    noiseGain.gain.exponentialRampToValueAtTime(.0001,now+1.35);
+    noise.connect(noiseFilter);noiseFilter.connect(noiseGain);noiseGain.connect(master);
+    noise.start(now);noise.stop(now+1.85);
+    window.setTimeout(()=>ctx.close(),2400);
+  }
+
+  engine.addEventListener("click",()=>{
+    if(!unlocked||ignitionStarted)return;
+    ignitionStarted=true;
+    engine.disabled=true;
+    engine.querySelector(".nfs-engine-label").innerHTML="ENGINE <b>STARTING…</b>";
+    ignitionHint.textContent="ENGINE IGNITION IN PROGRESS";
+    systemStatus.textContent="ENGINE STARTING";
     screen.classList.add("igniting");
-    try{
-      const AudioContext=window.AudioContext||window.webkitAudioContext;
-      if(AudioContext){
-        const ctx=new AudioContext();
-        const osc=ctx.createOscillator();
-        const gain=ctx.createGain();
-        const filter=ctx.createBiquadFilter();
-        osc.type="sawtooth";filter.type="lowpass";
-        osc.frequency.setValueAtTime(58,ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(145,ctx.currentTime+.42);
-        osc.frequency.exponentialRampToValueAtTime(72,ctx.currentTime+.95);
-        filter.frequency.setValueAtTime(180,ctx.currentTime);
-        filter.frequency.linearRampToValueAtTime(650,ctx.currentTime+.5);
-        gain.gain.setValueAtTime(.0001,ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(.055,ctx.currentTime+.12);
-        gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+1.05);
-        osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
-        osc.start();osc.stop(ctx.currentTime+1.08);
-        osc.onended=()=>ctx.close();
-      }
-    }catch(e){}
-    window.setTimeout(function(){screen.classList.add("hide");},780);
-    window.setTimeout(function(){screen.remove();},1650);
+    try{playEngineStart()}catch(e){console.warn("Engine audio unavailable:",e)}
+    window.setTimeout(finishStartup,1350);
   });
 })();
 </script></body></html>
