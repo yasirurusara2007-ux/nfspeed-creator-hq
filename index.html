@@ -666,7 +666,7 @@ try {
   const skip=document.getElementById("nfs-skip");
   if(!screen||!arrival||!cockpit||!bumper||!headlight||!plate||!fingerprint||!engine||!skip)return;
 
-  const SESSION_KEY="nfspeed_startup_v2_done";
+  const SESSION_KEY="nfspeed_startup_v2_1_done";
   let lightStep=0,unlocked=false,ignitionStarted=false;
   function finishStartup(){
     try{sessionStorage.setItem(SESSION_KEY,"1")}catch(e){}
