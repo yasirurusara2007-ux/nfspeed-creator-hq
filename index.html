@@ -166,7 +166,9 @@ function addBubble(box, text, kind) {
 function explainError(error) {
   const raw = String(error?.message || error || "");
   if (/app.?check|403|attest|recaptcha/i.test(raw)) return "App Check could not verify this website yet. Please check that the reCAPTCHA key registered in Firebase matches the site key in the app, and that this GitHub Pages domain is allowed.";
-  if (/quota|429|resource_exhausted/i.test(raw)) return "Gemini's current usage quota has been reached. Please wait and try again later; check the Google AI / Firebase usage limits before enabling any billing.";
+  if (/GEMINI_DEVELOPER_OVERLOADED|developer api is overloaded|temporarily overloaded/i.test(raw)) return "Google Gemini is temporarily overloaded. This is a provider-capacity issue, not proof that your usage quota is exhausted. Please wait a little and try again; no billing change is needed for this error.";
+  if (/quota|resource_exhausted/i.test(raw)) return "Gemini reported a usage-quota limit. Please wait for the quota window to reset and check your Google AI / Firebase usage limits. Do not enable billing unless you have reviewed the limits and costs.";
+  if (/429/i.test(raw)) return "Gemini temporarily rejected the request (HTTP 429). This may be temporary rate limiting or service load; wait briefly and try again.";
   if (/api.?key|permission|unauthorized|401/i.test(raw)) return "Firebase could not authorize the Gemini request. Please check the Firebase AI Logic setup and project configuration.";
   return "I couldn't reach Gemini just now. Check your internet connection and try again. If it continues, share the error shown in the browser console.";
 }
