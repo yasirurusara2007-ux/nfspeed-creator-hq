@@ -214,6 +214,7 @@ try {
   ready = true;
   setStatus("GEMINI LIVE · APP CHECK PROTECTED");
   Object.values(chatStates).forEach(state => {
+    state.form.onsubmit = null;
     state.form.addEventListener("submit", event => {
       event.preventDefault();
       sendGemini(state, state.form.querySelector('button[type="submit"],button'));
