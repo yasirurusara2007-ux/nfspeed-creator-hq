@@ -186,8 +186,25 @@ async function sendGemini(state, button) {
   if (state.history.length > 16) state.history = state.history.slice(-16);
   const transcript = state.history.map(item => item.role + ": " + item.text).join("\n\n");
   const prompt = SYSTEM_GUIDANCE + "\n\nConversation so far:\n" + transcript + "\n\nNFSpeed AI:";
+  let result = null;
+  let finalError = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      result = await model.generateContent(prompt);
+      finalError = null;
+      break;
+    } catch (error) {
+      finalError = error;
+      const rawError = String(error?.message || error || "");
+      const isTemporaryOverload = /GEMINI_DEVELOPER_OVERLOADED|developer api is overloaded|temporarily overloaded/i.test(rawError);
+      if (!isTemporaryOverload || attempt === 2) break;
+      const waitSeconds = attempt === 0 ? 3 : 6;
+      waiting.textContent = "Gemini is busy right now. Retrying in " + waitSeconds + " seconds… (" + (attempt + 2) + "/3)";
+      await new Promise(resolve => setTimeout(resolve, waitSeconds * 1000));
+    }
+  }
   try {
-    const result = await model.generateContent(prompt);
+    if (finalError) throw finalError;
     const answer = result.response.text() || "I couldn't form a response. Please try asking another way.";
     waiting.textContent = answer;
     state.history.push({ role: "NFSpeed AI", text: answer });
