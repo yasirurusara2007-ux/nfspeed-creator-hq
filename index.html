@@ -465,15 +465,6 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
         </button>
       </div>
     </div>
-    <div class="nfs-headlight-control-wrap">
-      <div class="nfs-switch-caption">LIGHT CONTROL</div>
-      <button class="nfs-rotary-switch" id="nfs-headlight-control" type="button" aria-label="Turn headlights on" aria-pressed="false">
-        <span class="nfs-switch-ring"></span>
-        <span class="nfs-switch-knob"><i></i><b>0</b></span>
-        <span class="nfs-switch-symbol">AUTO</span>
-      </button>
-      <div class="nfs-switch-instruction" id="nfs-headlight-instruction">TURN TO POSITION I</div>
-    </div>
     <div class="nfs-arrival-state" id="nfs-arrival-state">SYSTEM STANDBY</div>
   </div>
 
@@ -725,8 +716,6 @@ try {
   const arrival=document.getElementById("nfs-arrival");
   const cockpit=document.getElementById("nfs-cockpit");
   const bumper=document.getElementById("nfs-bumper-scene");
-  const headlight=document.getElementById("nfs-headlight-control");
-  const headlightHint=document.getElementById("nfs-headlight-instruction");
   const arrivalState=document.getElementById("nfs-arrival-state");
   const plate=document.getElementById("nfs-enter-cockpit");
   const fingerprint=document.getElementById("nfs-fingerprint");
@@ -735,7 +724,7 @@ try {
   const engine=document.getElementById("nfs-engine-start");
   const ignitionHint=document.getElementById("nfs-ignition-hint");
   const skip=document.getElementById("nfs-skip");
-  if(!screen||!arrival||!cockpit||!bumper||!headlight||!plate||!fingerprint||!engine||!skip)return;
+  if(!screen||!arrival||!cockpit||!bumper||!plate||!fingerprint||!engine||!skip)return;
 
   const SESSION_KEY="nfspeed_startup_v2_1_done";
   let lightStep=0,unlocked=false,ignitionStarted=false;
@@ -747,24 +736,15 @@ try {
   try{if(sessionStorage.getItem(SESSION_KEY)==="1"){screen.remove();return}}catch(e){}
   skip.addEventListener("click",finishStartup);
 
-  headlight.addEventListener("click",()=>{
+  arrival.addEventListener("click",()=>{
     if(lightStep===0){
       lightStep=1;
-      headlight.setAttribute("aria-pressed","true");
-      headlight.setAttribute("aria-label","Turn headlights off");
       bumper.classList.add("lights-on");
-      arrivalState.textContent="HEADLIGHTS ON";
-      headlightHint.textContent="TURN BACK TO 0";
+      arrivalState.textContent="";
     }else if(lightStep===1){
       lightStep=2;
-      headlight.setAttribute("aria-pressed","false");
-      headlight.setAttribute("aria-label","Headlights off — touch the number plate");
       bumper.classList.remove("lights-on");
       bumper.classList.add("plate-only");
-      headlight.classList.add("hidden");
-      document.querySelector(".nfs-headlight-control-wrap").classList.add("hidden");
-      arrivalState.textContent="";
-      headlightHint.textContent="";
     }
   });
 
