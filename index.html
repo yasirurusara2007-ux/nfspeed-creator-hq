@@ -370,7 +370,7 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
 }
 
 
-/* NFSPEED STARTUP V2.2 — real headlights reveal the car; plate stays mounted in the same photo position */
+/* NFSPEED STARTUP V2.3 — headlights-only reveal, then the same front photo with a fixed mounted plate */
 .nfs-bumper-scene{background:#000}
 .nfs-bumper-shadow{display:none!important}
 .nfs-bumper-body{
@@ -385,59 +385,67 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
   background-repeat:no-repeat;
   background-position:center center;
   background-size:100% 100%;
-  transition:filter .65s ease;
+  transition:filter .65s ease,mask-image .65s ease;
 }
 .nfs-bumper-body > :not(.nfs-mounted-plate){display:none!important}
-/* First switch position: reveal the real car photo and add visible headlight beams. */
+/* First tap: reveal only the two real headlight areas from the same front photo.
+   Everything between and around them remains pure black. */
 .nfs-bumper-scene.lights-on .nfs-bumper-body{
-  filter:brightness(1.22) contrast(1.14) saturate(.9) drop-shadow(0 20px 28px #000)!important;
+  filter:brightness(1.65) contrast(1.22) saturate(.72) drop-shadow(0 0 18px #dff7ff55)!important;
+  -webkit-mask-image:
+    radial-gradient(ellipse 18% 7% at 23% 57%,#000 0 48%,#000b 66%,transparent 100%),
+    radial-gradient(ellipse 18% 7% at 77% 57%,#000 0 48%,#000b 66%,transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 18% 7% at 23% 57%,#000 0 48%,#000b 66%,transparent 100%),
+    radial-gradient(ellipse 18% 7% at 77% 57%,#000 0 48%,#000b 66%,transparent 100%);
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
 }
 .nfs-bumper-scene.lights-on .nfs-bumper-body:after{
-  content:"";
-  position:absolute;
-  z-index:1;
-  inset:0;
-  pointer-events:none;
+  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
   background:
-    radial-gradient(ellipse 23% 11% at 22% 57%,#e9fbffb8 0%,#c8f1ff72 28%,#9bdfff20 58%,transparent 100%),
-    radial-gradient(ellipse 23% 11% at 78% 57%,#e9fbffb8 0%,#c8f1ff72 28%,#9bdfff20 58%,transparent 100%),
-    linear-gradient(90deg,transparent 5%,#d8f6ff18 18%,transparent 34% 66%,#d8f6ff18 82%,transparent 95%);
-  mix-blend-mode:screen;
-  filter:blur(9px);
+    radial-gradient(ellipse 20% 8% at 23% 57%,#eafaff55 0%,#c8efff24 48%,transparent 100%),
+    radial-gradient(ellipse 20% 8% at 77% 57%,#eafaff55 0%,#c8efff24 48%,transparent 100%);
+  mix-blend-mode:screen;filter:blur(5px);
 }
-/* Second switch position: black out the same photo except the bumper area around the plate.
-   The photo frame and plate coordinates deliberately remain unchanged. */
+/* Second tap: reveal that exact same photo in full. The headlights remain lit,
+   and the plate fades in on the bumper at one fixed coordinate. */
 .nfs-bumper-scene.plate-only .nfs-bumper-body{
-  filter:none!important;
+  filter:brightness(.78) contrast(1.18) saturate(.78) drop-shadow(0 20px 28px #000)!important;
+  -webkit-mask-image:none!important;mask-image:none!important;
 }
-.nfs-bumper-scene.plate-only .nfs-bumper-body:before{
-  content:"";
-  position:absolute;
-  z-index:3;
-  inset:0;
-  pointer-events:none;
-  background:radial-gradient(ellipse 34% 10% at 50% 56%,transparent 0 62%,#000 100%);
+.nfs-bumper-scene.plate-only .nfs-bumper-body:after{
+  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 20% 8% at 23% 57%,#eafaff88 0%,#c8efff35 42%,transparent 100%),
+    radial-gradient(ellipse 20% 8% at 77% 57%,#eafaff88 0%,#c8efff35 42%,transparent 100%);
+  mix-blend-mode:screen;filter:blur(6px);
 }
-.nfs-bumper-scene.plate-only .nfs-bumper-body:after{display:none!important}
 .nfs-mounted-plate{
-  top:56%!important;
-  left:50%!important;
-  width:min(66vw,330px)!important;
-  min-width:220px;
-  height:65px!important;
+  top:72%!important;left:50%!important;
+  width:min(58vw,330px)!important;min-width:210px;height:58px!important;
   z-index:5!important;
+  border:3px solid #252b31!important;border-radius:3px!important;
+  background:linear-gradient(180deg,#f0f2f4 0%,#cbd2d8 18%,#e6eaed 52%,#b8c1c9 100%)!important;
+  box-shadow:0 0 0 2px #080a0c,0 5px 12px #000d,inset 0 1px 2px #fff!important;
+  opacity:0;pointer-events:none;
+  transition:opacity .55s ease!important;
 }
 .nfs-bumper-scene.plate-only .nfs-mounted-plate{
-  top:56%!important;
-  left:50%!important;
+  top:72%!important;left:50%!important;
+  opacity:1;pointer-events:auto;
 }
+.nfs-mounted-name{font-size:clamp(18px,3.8vw,27px)!important;letter-spacing:1.6px!important}
+.nfs-mounted-sub{font-size:5px!important;letter-spacing:2.5px!important}
+.nfs-mounted-enter{font-size:6px!important;margin-top:2px!important}
 @media(min-width:651px){
   .nfs-bumper-body{width:min(70vh,620px)!important}
   .nfs-mounted-plate{width:min(28vw,350px)!important}
 }
 @media(max-width:650px){
   .nfs-bumper-body{width:min(100vw,70vh)!important}
-  .nfs-mounted-plate{top:56%!important;width:min(66vw,330px)!important}
+  .nfs-mounted-plate{top:72%!important;width:min(58vw,330px)!important;min-width:210px}
+  .nfs-bumper-scene.plate-only .nfs-mounted-plate{top:72%!important}
 }
 
 </style>
