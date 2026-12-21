@@ -281,6 +281,11 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
 @media(max-height:680px){.nfs-cockpit-content{padding-top:66px}.nfs-fingerprint{margin-top:18px;width:66px;height:66px}.nfs-engine-button{margin-top:15px;min-height:50px}.nfs-cockpit-heading p{display:none}.nfs-ignition-hint{margin-top:7px}}
 @media(prefers-reduced-motion:reduce){#nfs-startup *,#nfs-startup *:before,#nfs-startup *:after{animation:none!important;scroll-behavior:auto!important}}
 
+
+/* Smooth camera hand-off from the BMW arrival into the cockpit */
+.nfs-arrival{transition:opacity .72s ease,visibility .72s ease,transform .72s ease,filter .72s ease}
+.nfs-arrival.leaving{opacity:0;transform:scale(1.035);filter:blur(5px)}
+
 </style>
 </head>
 <body>
@@ -378,7 +383,148 @@ function fmt(n){return Number(n||0).toLocaleString('en-US')}
 function go(page){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if($('#pageTitle'))$('#pageTitle').textContent=({home:'100-Day Challenge Is',content:'Content HQ',data:'Performance Data',goals:'The 100-Day Challenge',ai:'AI Command Center'})[page]||'NFSpeed Creator HQ';if(page==='content')renderContent();if(page==='data')fillMetrics();if(page==='goals')renderGoals();window.scrollTo({top:0,behavior:'smooth'})}
 $$('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 function renderHome(){const m=state.metrics;$('#homeViews').textContent=fmt(m.views);$('#homeSubs').textContent=fmt(m.subs);$('#homeLikes').textContent=fmt(m.likes);$('#homeVideos').textContent=fmt(m.videos)}
-function fillMetrics(){['views','subs','likes','videos'].forEach(k=>$('#me<script>
+function fillMetrics(){['views','subs','likes','videos'].forEach(k=>$('#me<script type="importmap">
+{
+  "imports": {
+    "firebase/app": "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js",
+    "firebase/ai": "https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js",
+    "firebase/app-check": "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js"
+  }
+}
+</script>
+<script type="module">
+import { initializeApp } from "firebase/app";
+import { getAI, getGenerativeModel, GoogleAIBackend } from "firebase/ai";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDjNzu8pg1EK-Ch1CXZYoUnfmmXTfcThjI",
+  authDomain: "nfspeed-creator-hq-cf145.firebaseapp.com",
+  projectId: "nfspeed-creator-hq-cf145",
+  storageBucket: "nfspeed-creator-hq-cf145.firebasestorage.app",
+  messagingSenderId: "175260089897",
+  appId: "1:175260089897:web:5540eddcd41bcd36f02638"
+};
+const RECAPTCHA_SITE_KEY = "6LeuC00uAAAAAE5WlT0cwSBHVavHrHhM4Pm1TXnw";
+const SYSTEM_GUIDANCE = `You are NFSpeed AI, the creator co-pilot inside NFSpeed Creator HQ for the YouTube channel NFSpeed | YR. Help with car-edit ideas, fast-paced beat-sync Shorts, CapCut workflows on an Android phone, editing practice, titles/hooks, upload planning, and interpreting channel metrics the user provides. Be encouraging but honest, practical, concise, and beginner-friendly. Never promise views, subscribers, or monetization. Do not claim you can see YouTube Studio or the user's live channel data. You are chat-only: do not claim to save, edit, delete, publish, or change anything in Creator HQ. Ask for confirmation before suggesting any consequential action, and explain that the user must make changes themselves for now.`;
+
+const floatingStatus = document.querySelector(".ai-pop-sub");
+const mainStatus = document.querySelector("#page-ai .ai-head .muted");
+const chatStates = {
+  floating: { history: [], box: document.getElementById("aiPopChat"), input: document.getElementById("aiPopInput"), form: document.getElementById("aiPopForm") },
+  command: { history: [], box: document.getElementById("chat"), input: document.getElementById("chatInput"), form: document.getElementById("chatForm") }
+};
+let model = null;
+let ready = false;
+
+function setStatus(message) {
+  if (floatingStatus) floatingStatus.textContent = message;
+  if (mainStatus) mainStatus.textContent = message;
+}
+function addBubble(box, text, kind) {
+  const bubble = document.createElement("div");
+  bubble.className = "bubble " + kind;
+  bubble.textContent = text;
+  box.appendChild(bubble);
+  box.scrollTop = box.scrollHeight;
+  return bubble;
+}
+function explainError(error) {
+  const raw = String(error?.message || error || "");
+  if (/app.?check|403|attest|recaptcha/i.test(raw)) return "App Check could not verify this website yet. Please check that the reCAPTCHA key registered in Firebase matches the site key in the app, and that this GitHub Pages domain is allowed.";
+  if (/GEMINI_DEVELOPER_OVERLOADED|developer api is overloaded|temporarily overloaded/i.test(raw)) return "Google Gemini is temporarily overloaded. This is a provider-capacity issue, not proof that your usage quota is exhausted. Please wait a little and try again; no billing change is needed for this error.";
+  if (/quota|resource_exhausted/i.test(raw)) return "Gemini reported a usage-quota limit. Please wait for the quota window to reset and check your Google AI / Firebase usage limits. Do not enable billing unless you have reviewed the limits and costs.";
+  if (/429/i.test(raw)) return "Gemini temporarily rejected the request (HTTP 429). This may be temporary rate limiting or service load; wait briefly and try again.";
+  if (/api.?key|permission|unauthorized|401/i.test(raw)) return "Firebase could not authorize the Gemini request. Please check the Firebase AI Logic setup and project configuration.";
+  return "I couldn't reach Gemini just now. Check your internet connection and try again. If it continues, share the error shown in the browser console.";
+}
+async function sendGemini(state, button) {
+  const message = state.input.value.trim();
+  if (!message) return;
+  if (!ready || !model) {
+    addBubble(state.box, "Gemini is still connecting. Please wait a moment and try again.", "ai");
+    return;
+  }
+  state.input.value = "";
+  addBubble(state.box, message, "user");
+  const waiting = addBubble(state.box, "Thinking…", "ai");
+  button.disabled = true;
+  button.textContent = "…";
+  state.history.push({ role: "User", text: message });
+  if (state.history.length > 16) state.history = state.history.slice(-16);
+  const transcript = state.history.map(item => item.role + ": " + item.text).join("\n\n");
+  const prompt = SYSTEM_GUIDANCE + "\n\nConversation so far:\n" + transcript + "\n\nNFSpeed AI:";
+  let result = null;
+  let finalError = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      result = await model.generateContent(prompt);
+      finalError = null;
+      break;
+    } catch (error) {
+      finalError = error;
+      const rawError = String(error?.message || error || "");
+      const isTemporaryOverload = /GEMINI_DEVELOPER_OVERLOADED|developer api is overloaded|temporarily overloaded/i.test(rawError);
+      if (!isTemporaryOverload || attempt === 2) break;
+      const waitSeconds = attempt === 0 ? 3 : 6;
+      waiting.textContent = "Gemini is busy right now. Retrying in " + waitSeconds + " seconds… (" + (attempt + 2) + "/3)";
+      await new Promise(resolve => setTimeout(resolve, waitSeconds * 1000));
+    }
+  }
+  try {
+    if (finalError) throw finalError;
+    const answer = result.response.text() || "I couldn't form a response. Please try asking another way.";
+    waiting.textContent = answer;
+    state.history.push({ role: "NFSpeed AI", text: answer });
+    if (state.history.length > 16) state.history = state.history.slice(-16);
+    state.box.scrollTop = state.box.scrollHeight;
+  } catch (error) {
+    console.error("NFSpeed Gemini error:", error);
+    const explanation = explainError(error);
+    const errorCode = String(error?.code || "no-error-code");
+    const errorMessage = String(error?.message || error || "No additional error message");
+    const safeMessage = errorMessage
+      .replace(/AIza[0-9A-Za-z_-]{20,}/g, "[redacted key]")
+      .replace(/6L[a-zA-Z0-9_-]{30,}/g, "[redacted site key]")
+      .replace(/[\r\n\t]+/g, " ")
+      .slice(0, 500);
+    waiting.textContent = explanation + "\\n\\nDiagnostic code: " + errorCode + "\\nDetails: " + safeMessage;
+  } finally {
+    button.disabled = false;
+    button.textContent = "SEND";
+    state.input.focus();
+  }
+}
+
+try {
+  const app = initializeApp(firebaseConfig);
+  initializeAppCheck(app, {
+    provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+    isTokenAutoRefreshEnabled: true
+  });
+  const ai = getAI(app, { backend: new GoogleAIBackend() });
+  model = getGenerativeModel(ai, { model: "gemini-4-hydrogen" });
+  ready = true;
+  setStatus("GEMINI LIVE · APP CHECK PROTECTED");
+  Object.values(chatStates).forEach(state => {
+    state.form.onsubmit = null;
+    state.form.addEventListener("submit", event => {
+      event.preventDefault();
+      sendGemini(state, state.form.querySelector('button[type="submit"],button'));
+    });
+  });
+} catch (error) {
+  console.error("NFSpeed Firebase initialization error:", error);
+  setStatus("GEMINI CONNECTION NEEDS ATTENTION");
+  Object.values(chatStates).forEach(state => {
+    state.form.addEventListener("submit", event => {
+      event.preventDefault();
+      addBubble(state.box, "Firebase could not initialize. Please refresh the page; if this continues, share the browser console error.", "ai");
+    });
+  });
+}
+</script>
+<script>
 (function(){
   const screen=document.getElementById("nfs-startup");
   const arrival=document.getElementById("nfs-arrival");
