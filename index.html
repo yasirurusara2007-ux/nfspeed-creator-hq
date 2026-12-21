@@ -370,46 +370,67 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
 }
 
 
-/* REAL CAR PHOTO CORRECTION — NFSpeed Startup v2.1 */
+/* NFSPEED STARTUP V2.2 — real headlights reveal the car; plate stays mounted in the same photo position */
 .nfs-bumper-scene{background:#000}
 .nfs-bumper-shadow{display:none!important}
 .nfs-bumper-body{
+  position:relative!important;
   width:min(100vw,70vh,620px)!important;
   height:auto!important;
   min-height:0!important;
-  aspect-ratio:2787 / 3858;
+  aspect-ratio:2787 / 3858!important;
   transform:none!important;
-  filter:drop-shadow(0 24px 30px #000)!important;
+  filter:none!important;
   background-image:url("https://images.pexels.com/photos/3581833/pexels-photo-3581833.jpeg?auto=compress&cs=tinysrgb&w=1920");
   background-repeat:no-repeat;
   background-position:center center;
   background-size:100% 100%;
-  transition:filter .65s ease,background-image .65s ease;
+  transition:filter .65s ease;
 }
 .nfs-bumper-body > :not(.nfs-mounted-plate){display:none!important}
+/* First switch position: reveal the real car photo and add visible headlight beams. */
 .nfs-bumper-scene.lights-on .nfs-bumper-body{
-  filter:brightness(1.16) contrast(1.12) saturate(.88) drop-shadow(0 24px 30px #000)!important;
+  filter:brightness(1.22) contrast(1.14) saturate(.9) drop-shadow(0 20px 28px #000)!important;
 }
 .nfs-bumper-scene.lights-on .nfs-bumper-body:after{
-  content:"";position:absolute;left:-12%;right:-12%;top:45%;height:8%;
-  background:linear-gradient(90deg,transparent 0%,#dff8ff16 12%,transparent 30% 70%,#dff8ff16 88%,transparent 100%);
-  filter:blur(15px);pointer-events:none;
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 23% 11% at 22% 57%,#e9fbffb8 0%,#c8f1ff72 28%,#9bdfff20 58%,transparent 100%),
+    radial-gradient(ellipse 23% 11% at 78% 57%,#e9fbffb8 0%,#c8f1ff72 28%,#9bdfff20 58%,transparent 100%),
+    linear-gradient(90deg,transparent 5%,#d8f6ff18 18%,transparent 34% 66%,#d8f6ff18 82%,transparent 95%);
+  mix-blend-mode:screen;
+  filter:blur(9px);
 }
+/* Second switch position: black out the same photo except the bumper area around the plate.
+   The photo frame and plate coordinates deliberately remain unchanged. */
 .nfs-bumper-scene.plate-only .nfs-bumper-body{
-  background-image:none!important;
   filter:none!important;
-  aspect-ratio:auto;
-  width:min(72vw,350px)!important;
-  height:100px!important;
 }
 .nfs-bumper-scene.plate-only .nfs-bumper-body:before{
-  content:"";position:absolute;left:-5%;right:-5%;top:30%;height:52%;
-  border-radius:10px 10px 24px 24px;
-  background:linear-gradient(180deg,#101317 0%,#030405 70%,#000 100%);
-  box-shadow:0 16px 28px #000,inset 0 5px 10px #ffffff0a;
+  content:"";
+  position:absolute;
+  z-index:3;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse 34% 10% at 50% 56%,transparent 0 62%,#000 100%);
 }
-.nfs-mounted-plate{top:56%!important;width:min(66vw,330px)!important;min-width:220px;height:65px!important;z-index:2}
-.nfs-bumper-scene.plate-only .nfs-mounted-plate{top:56%!important}
+.nfs-bumper-scene.plate-only .nfs-bumper-body:after{display:none!important}
+.nfs-mounted-plate{
+  top:56%!important;
+  left:50%!important;
+  width:min(66vw,330px)!important;
+  min-width:220px;
+  height:65px!important;
+  z-index:5!important;
+}
+.nfs-bumper-scene.plate-only .nfs-mounted-plate{
+  top:56%!important;
+  left:50%!important;
+}
 @media(min-width:651px){
   .nfs-bumper-body{width:min(70vh,620px)!important}
   .nfs-mounted-plate{width:min(28vw,350px)!important}
