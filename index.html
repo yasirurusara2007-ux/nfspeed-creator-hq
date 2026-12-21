@@ -79,10 +79,10 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
 <section class="page" id="page-content"><div class="section-head"><div><div class="eyebrow">CREATOR WORKFLOW</div><h2>Content HQ</h2></div><span class="tag">IDEA → EDIT → PUBLISH</span></div><div class="tabs" id="contentTabs"><button class="tab active" data-tab="ideas">Ideas Vault</button><button class="tab" data-tab="production">Production Planner</button><button class="tab" data-tab="schedule">Upload Schedule</button><button class="tab" data-tab="published">Published Videos</button></div><div id="contentPanel"></div></section>
 <section class="page" id="page-data"><div class="section-head"><div><div class="eyebrow">CHANNEL INTELLIGENCE</div><h2>Performance Data</h2></div><button class="btn small" id="saveMetrics">SAVE METRICS</button></div><div class="panel"><h3>Update channel numbers</h3><p class="muted">Enter your latest YouTube Studio numbers. This HQ currently uses manual tracking.</p><div class="metric-grid"><label class="field">TOTAL VIEWS<input id="metricViews" type="number" min="0" placeholder="0"></label><label class="field">SUBSCRIBERS<input id="metricSubs" type="number" min="0" placeholder="0"></label><label class="field">TOTAL LIKES<input id="metricLikes" type="number" min="0" placeholder="0"></label><label class="field">VIDEOS PUBLISHED<input id="metricVideos" type="number" min="0" placeholder="0"></label></div><button class="btn" id="saveMetrics2">SAVE CHANNEL DATA</button></div><div class="stats"><div class="stat"><span>AVG. VIEWS / VIDEO</span><strong id="avgViews">0</strong></div><div class="stat"><span>LIKE RATE</span><strong id="likeRate">—</strong></div><div class="stat"><span>SUBSCRIBER GAIN</span><strong id="subCount">0</strong></div><div class="stat"><span>DATA MODE</span><strong style="font-size:16px">MANUAL</strong></div></div><div class="panel" style="margin-top:14px"><h3>Analytics connection</h3><p class="muted">A secure YouTube Data API / Analytics API connection can be added later through a backend. Private API keys must never be placed inside this website.</p><span class="tag">MANUAL MODE · READY</span></div></section>
 <section class="page" id="page-goals"><div class="section-head"><div><div class="eyebrow">100 DAYS. ONE CREATOR.</div><h2>The Challenge Tracker</h2></div><span class="tag" id="challengeDay">DAY 1 / 100</span></div><div class="challenge-top"><div class="daybox"><span class="muted">CURRENT CHALLENGE DAY</span><strong class="daybig" id="dayNumber">1</strong><span class="muted">Keep moving at your own pace. Rest days are allowed.</span></div><div class="panel"><label class="field">SET YOUR CURRENT DAY<input id="dayInput" type="number" min="1" max="100" value="1"></label><p class="muted">Your stage updates automatically based on this day.</p><button class="btn small" id="setDay">UPDATE DAY</button></div></div><div class="section-head"><div><div class="eyebrow">THE FIVE ERAS</div><h3>Challenge milestones</h3></div></div><div class="stages" id="stages"></div><div class="panel"><div class="eyebrow">DAILY CHECK-IN</div><h3 style="margin-top:8px">What did you work on today?</h3><div class="check-options" id="checkOptions"><button data-kind="Upload">↑ Upload</button><button data-kind="Rest">☾ Rest</button><button data-kind="Editing">✎ Editing</button><button data-kind="Learning">⌘ Learning</button><button data-kind="Other">＋ Other</button><button data-kind="Missed">— Missed</button></div><label class="field">NOTES<textarea id="checkNotes" rows="3" placeholder="What did you achieve or learn?"></textarea></label><div class="form-actions"><button class="btn" id="saveCheckin">SAVE CHECK-IN</button></div><div id="checkHistory" class="history"></div></div></section>
-<section class="page" id="page-ai"><div class="ai-head"><div class="ai-orb">✳</div><div><div class="eyebrow cyan">CREATOR INTELLIGENCE</div><h2 style="font:700 19px Orbitron;margin:6px 0">AI Command Center</h2><p class="muted" style="margin:0">Think clearly. Plan smarter. Keep creative control.</p></div></div><div class="panel"><span class="tag">ASSISTANT MODE</span><h3 style="margin-top:12px">Your creator co-pilot</h3><p class="muted">Ask for car-edit ideas, CapCut practice plans, Shorts hooks, upload planning or help reviewing your progress. This starter assistant runs locally; real AI connection can be added later using a secure backend.</p><div class="chat" id="chat"><div class="bubble ai">Hey Yasi! Ready when you are. Let's build the next NFSpeed edit. 🏁</div></div><form class="chat-form" id="chatForm"><input class="chat-input" id="chatInput" placeholder="Ask your creator assistant…" autocomplete="off"><button class="btn">SEND</button></form></div><div class="panel"><span class="tag">FUTURE UPGRADE</span><h3 style="margin-top:12px">Act with permission</h3><p class="muted">Future agent workflows can update your HQ only after you approve each action. Important records always require confirmation.</p></div></section>
+<section class="page" id="page-ai"><div class="ai-head"><div class="ai-orb">✳</div><div><div class="eyebrow cyan">CREATOR INTELLIGENCE</div><h2 style="font:700 19px Orbitron;margin:6px 0">AI Command Center</h2><p class="muted" style="margin:0">Think clearly. Plan smarter. Keep creative control.</p></div></div><div class="panel"><span class="tag">ASSISTANT MODE</span><h3 style="margin-top:12px">Your creator co-pilot</h3><p class="muted">Ask for car-edit ideas, CapCut practice plans, Shorts hooks, upload planning or help reviewing your progress. Gemini powers this chat through Firebase AI Logic. It can advise and plan, but it will not change your HQ records.</p><div class="chat" id="chat"><div class="bubble ai">Hey Yasi! Ready when you are. Let's build the next NFSpeed edit. 🏁</div></div><form class="chat-form" id="chatForm"><input class="chat-input" id="chatInput" placeholder="Ask your creator assistant…" autocomplete="off"><button class="btn">SEND</button></form></div><div class="panel"><span class="tag">FUTURE UPGRADE</span><h3 style="margin-top:12px">Act with permission</h3><p class="muted">Future agent workflows can update your HQ only after you approve each action. Important records always require confirmation.</p></div></section>
 <nav class="mobile-dock" id="mobileNav"><button class="nav active" data-page="home"><span class="ico">⌂</span>HOME</button><button class="nav" data-page="content"><span class="ico">▣</span>CONTENT</button><button class="nav" data-page="data"><span class="ico">▥</span>DATA</button><button class="nav" data-page="goals"><span class="ico">◎</span>GOALS</button></nav>
 <footer class="footer"><span>NFSPEED CREATOR HQ</span><span>BUILT FOR THE NEXT ERA · YR</span></footer>
-</main></div><button class="ai-float" id="aiFloatBtn" type="button" aria-label="Open AI assistant"><span class="ai-float-orb">✳</span><span>ASK NFSPEED AI</span></button><section class="ai-pop" id="aiPop" aria-label="NFSpeed AI chat"><div class="ai-pop-head"><div><div class="ai-pop-title">✳ NFSPEED AI</div><div class="ai-pop-sub">CREATOR CO-PILOT · STARTER MODE</div></div><button class="ai-pop-close" id="aiPopClose" type="button" aria-label="Close chat">✕</button></div><div class="ai-pop-chat" id="aiPopChat"><div class="bubble ai">Hey Yasi! 🏁 Ask me about car edits, CapCut, Shorts ideas or your 100-day challenge.</div></div><form class="ai-pop-form" id="aiPopForm"><input id="aiPopInput" placeholder="Message your creator AI…" autocomplete="off"><button class="btn small" type="submit">SEND</button></form></section><div id="toast"></div>
+</main></div><button class="ai-float" id="aiFloatBtn" type="button" aria-label="Open AI assistant"><span class="ai-float-orb">✳</span><span>ASK NFSPEED AI</span></button><section class="ai-pop" id="aiPop" aria-label="NFSpeed AI chat"><div class="ai-pop-head"><div><div class="ai-pop-title">✳ NFSPEED AI</div><div class="ai-pop-sub">CREATOR CO-PILOT · GEMINI CONNECTING</div></div><button class="ai-pop-close" id="aiPopClose" type="button" aria-label="Close chat">✕</button></div><div class="ai-pop-chat" id="aiPopChat"><div class="bubble ai">Hey Yasi! 🏁 Ask me about car edits, CapCut, Shorts ideas or your 100-day challenge.</div></div><form class="ai-pop-form" id="aiPopForm"><input id="aiPopInput" placeholder="Message your creator AI…" autocomplete="off"><button class="btn small" type="submit">SEND</button></form></section><div id="toast"></div>
 <script>
 const KEY='nfspeed_creator_hq_v2';
 const THEME_KEY='nfspeed_creator_hq_theme';
@@ -115,4 +115,118 @@ $('#aiFloatBtn').onclick=()=>{$('#aiPop').classList.toggle('open');if($('#aiPop'
 $('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;const chat=$('#chat');chat.insertAdjacentHTML('beforeend','<div class="bubble user">'+esc(v)+'</div><div class="bubble ai">'+esc(reply(v))+'</div>');$('#chatInput').value='';chat.scrollTop=chat.scrollHeight};
 $('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nfspeed-creator-hq-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
 renderHome();renderGoals();
+
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "firebase/app": "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js",
+    "firebase/ai": "https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js",
+    "firebase/app-check": "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js"
+  }
+}
+</script>
+<script type="module">
+import { initializeApp } from "firebase/app";
+import { getAI, getGenerativeModel, GoogleAIBackend } from "firebase/ai";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDjNzu8pg1EK-Ch1CXZYoUnfmmXTfcThjI",
+  authDomain: "nfspeed-creator-hq-cf145.firebaseapp.com",
+  projectId: "nfspeed-creator-hq-cf145",
+  storageBucket: "nfspeed-creator-hq-cf145.firebasestorage.app",
+  messagingSenderId: "175260089897",
+  appId: "1:175260089897:web:5540eddcd41bcd36f02638"
+};
+const RECAPTCHA_SITE_KEY = "6LeuC00uAAAAAE5WlT0cwSBHVavHrHhM4Pm1TXnw";
+const SYSTEM_GUIDANCE = `You are NFSpeed AI, the creator co-pilot inside NFSpeed Creator HQ for the YouTube channel NFSpeed | YR. Help with car-edit ideas, fast-paced beat-sync Shorts, CapCut workflows on an Android phone, editing practice, titles/hooks, upload planning, and interpreting channel metrics the user provides. Be encouraging but honest, practical, concise, and beginner-friendly. Never promise views, subscribers, or monetization. Do not claim you can see YouTube Studio or the user's live channel data. You are chat-only: do not claim to save, edit, delete, publish, or change anything in Creator HQ. Ask for confirmation before suggesting any consequential action, and explain that the user must make changes themselves for now.`;
+
+const floatingStatus = document.querySelector(".ai-pop-sub");
+const mainStatus = document.querySelector("#page-ai .ai-head .muted");
+const chatStates = {
+  floating: { history: [], box: document.getElementById("aiPopChat"), input: document.getElementById("aiPopInput"), form: document.getElementById("aiPopForm") },
+  command: { history: [], box: document.getElementById("chat"), input: document.getElementById("chatInput"), form: document.getElementById("chatForm") }
+};
+let model = null;
+let ready = false;
+
+function setStatus(message) {
+  if (floatingStatus) floatingStatus.textContent = message;
+  if (mainStatus) mainStatus.textContent = message;
+}
+function addBubble(box, text, kind) {
+  const bubble = document.createElement("div");
+  bubble.className = "bubble " + kind;
+  bubble.textContent = text;
+  box.appendChild(bubble);
+  box.scrollTop = box.scrollHeight;
+  return bubble;
+}
+function explainError(error) {
+  const raw = String(error?.message || error || "");
+  if (/app.?check|403|attest|recaptcha/i.test(raw)) return "App Check could not verify this website yet. Please check that the reCAPTCHA key registered in Firebase matches the site key in the app, and that this GitHub Pages domain is allowed.";
+  if (/quota|429|resource_exhausted/i.test(raw)) return "Gemini's current usage quota has been reached. Please wait and try again later; check the Google AI / Firebase usage limits before enabling any billing.";
+  if (/api.?key|permission|unauthorized|401/i.test(raw)) return "Firebase could not authorize the Gemini request. Please check the Firebase AI Logic setup and project configuration.";
+  return "I couldn't reach Gemini just now. Check your internet connection and try again. If it continues, share the error shown in the browser console.";
+}
+async function sendGemini(state, button) {
+  const message = state.input.value.trim();
+  if (!message) return;
+  if (!ready || !model) {
+    addBubble(state.box, "Gemini is still connecting. Please wait a moment and try again.", "ai");
+    return;
+  }
+  state.input.value = "";
+  addBubble(state.box, message, "user");
+  const waiting = addBubble(state.box, "Thinking…", "ai");
+  button.disabled = true;
+  button.textContent = "…";
+  state.history.push({ role: "User", text: message });
+  if (state.history.length > 16) state.history = state.history.slice(-16);
+  const transcript = state.history.map(item => item.role + ": " + item.text).join("\n\n");
+  const prompt = SYSTEM_GUIDANCE + "\n\nConversation so far:\n" + transcript + "\n\nNFSpeed AI:";
+  try {
+    const result = await model.generateContent(prompt);
+    const answer = result.response.text() || "I couldn't form a response. Please try asking another way.";
+    waiting.textContent = answer;
+    state.history.push({ role: "NFSpeed AI", text: answer });
+    if (state.history.length > 16) state.history = state.history.slice(-16);
+    state.box.scrollTop = state.box.scrollHeight;
+  } catch (error) {
+    console.error("NFSpeed Gemini error:", error);
+    waiting.textContent = explainError(error);
+  } finally {
+    button.disabled = false;
+    button.textContent = "SEND";
+    state.input.focus();
+  }
+}
+
+try {
+  const app = initializeApp(firebaseConfig);
+  initializeAppCheck(app, {
+    provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+    isTokenAutoRefreshEnabled: true
+  });
+  const ai = getAI(app, { backend: new GoogleAIBackend() });
+  model = getGenerativeModel(ai, { model: "gemini-4-hydrogen" });
+  ready = true;
+  setStatus("GEMINI LIVE · APP CHECK PROTECTED");
+  Object.values(chatStates).forEach(state => {
+    state.form.addEventListener("submit", event => {
+      event.preventDefault();
+      sendGemini(state, state.form.querySelector('button[type="submit"],button'));
+    });
+  });
+} catch (error) {
+  console.error("NFSpeed Firebase initialization error:", error);
+  setStatus("GEMINI CONNECTION NEEDS ATTENTION");
+  Object.values(chatStates).forEach(state => {
+    state.form.addEventListener("submit", event => {
+      event.preventDefault();
+      addBubble(state.box, "Firebase could not initialize. Please refresh the page; if this continues, share the browser console error.", "ai");
+    });
+  });
+}
 </script></body></html>
