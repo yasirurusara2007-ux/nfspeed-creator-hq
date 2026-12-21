@@ -138,17 +138,37 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
 @media(max-width:480px){.nfs-startup-content{padding:20px 12px}.nfs-plate{padding:16px 8px 13px}.nfs-plate-name{letter-spacing:1px}.nfs-welcome{letter-spacing:6px}}
 @media(prefers-reduced-motion:reduce){#nfs-startup:before,.nfs-startup-glow,.nfs-light,#nfs-engine-start:before{animation:none!important}}
 
+
+/* Real car drive-bys and physical push-button ignition */
+.nfs-real-car{display:none!important}
+.nfs-driveby{position:absolute;z-index:4;width:min(66vw,690px);height:clamp(120px,29vw,280px);pointer-events:none;will-change:transform;filter:drop-shadow(0 18px 18px #000c)}
+.nfs-driveby img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:screen}
+.nfs-driveby-blue{left:-75%;bottom:7%;animation:nfsBlueDrive 9s linear infinite}
+.nfs-driveby-red{right:-75%;bottom:21%;animation:nfsRedDrive 10s linear infinite 2s}
+@keyframes nfsBlueDrive{0%{transform:translateX(0) translateY(12px) scale(.68);opacity:0}8%{opacity:.94}48%{transform:translateX(115vw) translateY(-7px) scale(1.02);opacity:1}58%,100%{transform:translateX(145vw) translateY(-18px) scale(1.12);opacity:0}}
+@keyframes nfsRedDrive{0%{transform:translateX(0) translateY(-10px) scale(.68) scaleX(-1);opacity:0}8%{opacity:.92}48%{transform:translateX(-115vw) translateY(8px) scale(1.02) scaleX(-1);opacity:1}58%,100%{transform:translateX(-145vw) translateY(18px) scale(1.12) scaleX(-1);opacity:0}}
+#nfs-startup .nfs-startup-content{z-index:30}
+#nfs-startup #nfs-engine-start{width:clamp(112px,30vw,142px);height:clamp(112px,30vw,142px);min-width:0;min-height:0;padding:0;border-radius:50%;border:8px solid #9da9b4;background:radial-gradient(circle at 35% 27%,#ffbd72 0%,#ff641e 27%,#bd210c 66%,#370b08 100%);color:#fff8ed;display:grid;place-items:center;box-shadow:0 0 0 4px #303b45,0 0 0 7px #d4dce3,0 0 0 10px #252d35,0 0 22px #ff4c19,0 0 48px #ff3b1766,inset 0 5px 13px #fff8,inset 0 -12px 20px #300700;letter-spacing:0;overflow:visible;transition:transform .12s,filter .12s,box-shadow .12s}
+#nfs-startup #nfs-engine-start:before{content:"";position:absolute;inset:7px;border-radius:50%;border:2px solid #ffca9b99;box-shadow:inset 0 0 12px #ffb06b88;animation:nfsIgnitionRing 2.5s ease-in-out infinite}
+@keyframes nfsIgnitionRing{50%{box-shadow:inset 0 0 20px #ffdc9c,0 0 16px #ff5b20}}
+#nfs-startup #nfs-engine-start .nfs-button-label{font:800 clamp(12px,3.2vw,15px)/1.5 Orbitron,sans-serif;letter-spacing:1.4px;text-shadow:0 1px 3px #500b00,0 0 8px #fff9;position:relative;z-index:2}
+#nfs-startup #nfs-engine-start:active{transform:scale(.93);filter:brightness(1.35);box-shadow:0 0 0 4px #303b45,0 0 0 7px #d4dce3,0 0 0 10px #252d35,0 0 38px #ff6a24,inset 0 8px 18px #3b0800}
+#nfs-startup #nfs-engine-start:disabled{opacity:1}
+#nfs-startup .nfs-start-caption{margin-bottom:24px}
+@media(max-width:650px){.nfs-driveby{width:105vw;height:clamp(115px,35vw,190px)}.nfs-driveby-blue{bottom:5%}.nfs-driveby-red{bottom:17%}#nfs-startup .nfs-startup-content{padding-bottom:28vh}}
+@media(prefers-reduced-motion:reduce){.nfs-driveby{animation:none!important;opacity:.45}}
+
 </style>
 </head>
 <body>
 <section id="nfs-startup" aria-label="NFSpeed welcome screen">
-  <div class="nfs-race-scene" aria-hidden="true"><div class="nfs-race-track"></div><div class="nfs-speedline one"></div><div class="nfs-speedline two"></div><div class="nfs-real-car blue" aria-hidden="true"></div><div class="nfs-real-car red" aria-hidden="true"></div></div><div class="nfs-startup-glow"></div><div class="nfs-light left"></div><div class="nfs-light right"></div>
+  <div class="nfs-race-scene" aria-hidden="true"><div class="nfs-race-track"></div><div class="nfs-speedline one"></div><div class="nfs-speedline two"></div><div class="nfs-driveby nfs-driveby-blue" aria-hidden="true"><img src="https://zegaero.com/assets/car-ai-bmw-f82-mGperA_B.png" alt=""></div><div class="nfs-driveby nfs-driveby-red" aria-hidden="true"><img src="https://platform.cstatic-images.com/in/v2/stock_photos/7a881d7a-049c-4d9f-b48e-ecb8e4dd829e/70b490e7-c2d4-457a-a9b6-8a96ee92f0b1.png" alt=""></div></div><div class="nfs-startup-glow"></div><div class="nfs-light left"></div><div class="nfs-light right"></div>
   <div class="nfs-startup-content">
     <div class="nfs-startup-kicker">NFSPEED PERFORMANCE SYSTEM</div>
     <div class="nfs-plate"><div class="nfs-plate-name">NFSPEED <span>| YR</span></div><div class="nfs-plate-sub">CREATOR RACING DIVISION</div></div>
     <div class="nfs-welcome">WELCOME</div>
     <div class="nfs-start-caption">YOUR JOURNEY STARTS HERE · READY TO RACE?</div>
-    <button id="nfs-engine-start" type="button">⚡ ENGINE START</button>
+    <button id="nfs-engine-start" type="button" aria-label="Engine start"><span class="nfs-button-label">ENGINE<br>START</span></button>
     <div class="nfs-start-hint">TAP TO IGNITE YOUR CREATOR HQ</div>
   </div>
 </section>
