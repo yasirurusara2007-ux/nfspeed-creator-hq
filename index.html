@@ -201,7 +201,7 @@ async function sendGemini(state, button) {
     const safeMessage = errorMessage
       .replace(/AIza[0-9A-Za-z_-]{20,}/g, "[redacted key]")
       .replace(/6L[a-zA-Z0-9_-]{30,}/g, "[redacted site key]")
-      .replace(/[\\r\\n\\t]+/g, " ")
+      .replace(/[\r\n\t]+/g, " ")
       .slice(0, 500);
     waiting.textContent = explanation + "\\n\\nDiagnostic code: " + errorCode + "\\nDetails: " + safeMessage;
   } finally {
