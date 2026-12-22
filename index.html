@@ -552,6 +552,20 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
  .nfs-wheel-hub .nfs-fingerprint{width:72%!important;height:72%!important}
  .nfs-engine-button{min-height:50px!important;width:160px!important}
 }
+
+/* NFSPEED COCKPIT V3.1 — remove the extra floating/outer ignition ring */
+.nfs-engine-button{
+  outline:none!important;
+  box-shadow:inset 0 2px 3px #ffffff28,inset 0 -5px 10px #000b,0 3px 9px #0008!important;
+}
+.nfs-engine-button.ready{
+  box-shadow:inset 0 2px 3px #ffffff28,inset 0 -5px 10px #000b,0 0 10px #ff355d35!important;
+  animation:none!important;
+}
+.nfs-engine-button:focus-visible{
+  outline:2px solid #ff647c!important;
+  outline-offset:3px!important;
+}
 </style>
 </head>
 <body>
