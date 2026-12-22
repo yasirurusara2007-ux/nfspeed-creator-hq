@@ -566,6 +566,127 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
   outline:2px solid #ff647c!important;
   outline-offset:3px!important;
 }
+
+/* NFSPEED COCKPIT V4.0 — reference-inspired black / electric-blue / racing-red cockpit */
+#nfs-cockpit{
+  background:#020407!important;
+  background-image:radial-gradient(ellipse at 50% 38%,#071727 0%,#03070d 48%,#010204 100%)!important;
+}
+#nfs-cockpit::before,#nfs-cockpit::after,
+#nfs-cockpit .nfs-startup-glow{display:none!important;content:none!important}
+.nfs-cockpit-backdrop{
+  background:linear-gradient(180deg,#010308 0%,#071321 39%,#02050a 100%)!important;
+}
+.nfs-windshield{
+  border-color:#245477!important;
+  background:linear-gradient(180deg,#071b30 0%,#030810 78%)!important;
+  box-shadow:inset 0 0 75px #000,0 0 25px #087dcc22!important;
+}
+.nfs-windshield-glow{
+  background:radial-gradient(ellipse at 50% 100%,#087dcc35,transparent 62%),linear-gradient(90deg,#087dcc14,transparent 25% 75%,#087dcc14)!important;
+}
+.nfs-dash-top{
+  background:linear-gradient(180deg,#263746 0%,#0c1722 14%,#03070d 80%)!important;
+  border-top:2px solid #4b7897!important;
+  box-shadow:0 -9px 32px #000,inset 0 7px 15px #ffffff10,0 0 18px #087dcc18!important;
+}
+.nfs-dash-top span{background:#168bff!important;box-shadow:0 0 10px #168bff!important}
+.nfs-dash-top span:nth-child(2){background:#ff355d!important;box-shadow:0 0 10px #ff355d!important}
+.nfs-gauge{
+  border-color:#101820!important;
+  background:radial-gradient(circle,#101b28 0 55%,#03070c 57%)!important;
+  box-shadow:0 0 0 2px #62798b77,0 0 23px #087dcc35,inset 0 0 22px #000!important;
+}
+.nfs-gauge:before{
+  border-color:#ff3155!important;
+  box-shadow:0 0 13px #ff3155,inset 0 0 12px #ff244a55!important;
+  opacity:.95!important;
+}
+.nfs-gauge-face{color:#e9f5ff!important;text-shadow:0 0 8px #168bff55!important}
+.nfs-gauge-face b{color:#ff536d!important;text-shadow:0 0 9px #ff355d!important}
+.nfs-gauge-ticks{border-color:#a9c9dc66!important}
+.nfs-gauge-face i{background:#ff4965!important;box-shadow:0 0 9px #ff355d!important}
+.nfs-gauge-numbers{color:#eaf5ff!important;text-shadow:0 0 7px #168bff66!important}
+.nfs-center-stack{filter:drop-shadow(0 0 10px #087dcc22)}
+.nfs-vent{
+  border-color:#3d637c!important;
+  background:linear-gradient(#111f2c,#03070c)!important;
+  box-shadow:0 0 12px #087dcc22!important;
+}
+.nfs-vent i{background:#9cb9ce!important;box-shadow:0 0 5px #168bff66!important}
+.nfs-screen{
+  border-color:#38566c!important;
+  background:radial-gradient(ellipse at 50% 20%,#102c42,#030910 76%)!important;
+  box-shadow:0 0 15px #087dcc44,inset 0 0 16px #000!important;
+  color:#eaf5ff!important;
+}
+.nfs-screen span{color:#f2f8ff!important;text-shadow:0 0 8px #168bff!important}
+.nfs-screen b{color:#ff536d!important}
+.nfs-screen small{color:#a4c5dc!important}
+.nfs-controls i{
+  border-color:#8299aa!important;
+  background:radial-gradient(circle at 35% 30%,#506879,#080d13)!important;
+  box-shadow:0 0 8px #168bff44!important;
+}
+.nfs-dash-lower{
+  background:linear-gradient(180deg,#35424d 0%,#101923 12%,#020509 62%)!important;
+  border-top-color:#70818e!important;
+  box-shadow:0 -12px 30px #000,inset 0 10px 25px #ffffff0d!important;
+}
+.nfs-steering-wheel{
+  border-color:#080d13!important;
+  background:radial-gradient(circle,#111b25 0 57%,#080d13 59%)!important;
+  box-shadow:inset 0 0 0 3px #60717e,0 0 0 2px #1a2a37,0 14px 32px #000!important;
+}
+.nfs-wheel-rim{
+  border-color:#526574!important;
+  box-shadow:inset 0 0 9px #000,0 0 8px #168bff22!important;
+}
+.nfs-wheel-spoke{
+  background:linear-gradient(180deg,#52616d,#101820 48%,#080d13)!important;
+  border-color:#71869688!important;
+  box-shadow:inset 0 1px 4px #ffffff20!important;
+}
+.nfs-wheel-hub{
+  background:radial-gradient(circle at 32% 24%,#354655,#080e14 72%)!important;
+  border-color:#7c94a5!important;
+  box-shadow:0 0 0 3px #080b10,inset 0 0 14px #000,0 0 15px #087dcc33!important;
+}
+.nfs-wheel-hub .nfs-fingerprint{
+  border-color:#ff5b73!important;
+  background:radial-gradient(circle at 35% 25%,#501b2a,#090d13 75%)!important;
+  color:#ff8295!important;
+  box-shadow:0 0 13px #ff244455,inset 0 0 12px #ff244422!important;
+}
+.nfs-wheel-hub .nfs-fingerprint-ring{border-color:#ff718477!important}
+.nfs-fingerprint.unlocked{
+  border-color:#54f2b2!important;
+  color:#a7ffd9!important;
+  box-shadow:0 0 16px #54f2b277,inset 0 0 12px #54f2b222!important;
+}
+.nfs-engine-button{
+  border:1px solid #63839a!important;
+  border-radius:13px!important;
+  background:linear-gradient(145deg,#253b4c 0%,#0b1722 46%,#050a10 100%)!important;
+  color:#f3f8fc!important;
+  box-shadow:inset 0 2px 4px #ffffff28,inset 0 -5px 12px #000c,0 4px 14px #000b!important;
+}
+.nfs-engine-icon{color:#ff6079!important;text-shadow:0 0 10px #ff355d!important}
+.nfs-engine-label b{color:#ff6079!important}
+.nfs-engine-button.ready{
+  border-color:#ff526c!important;
+  background:linear-gradient(145deg,#3a2530 0%,#15131b 48%,#070b11 100%)!important;
+  box-shadow:inset 0 2px 4px #ffffff28,inset 0 -5px 12px #000c,0 0 14px #ff355d44!important;
+  animation:none!important;
+}
+.nfs-ignition-hint{color:#a7c4d8!important}
+.nfs-auth-status{color:#ff7187!important;text-shadow:0 0 10px #ff244455!important}
+.nfs-cockpit-footer{color:#7899b0!important}
+@media(max-width:650px){
+  .nfs-gauge{box-shadow:0 0 0 2px #62798b77,0 0 17px #087dcc35,inset 0 0 18px #000!important}
+  .nfs-steering-wheel{box-shadow:inset 0 0 0 2px #60717e,0 0 0 1px #1a2a37,0 12px 25px #000!important}
+}
+
 </style>
 </head>
 <body>
