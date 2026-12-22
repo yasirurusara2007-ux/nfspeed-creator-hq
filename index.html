@@ -426,6 +426,46 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
   .nfs-mounted-plate{top:74%!important;width:min(24vw,110px)!important;min-width:84px;height:24px!important}
   .nfs-bumper-scene.plate-only .nfs-mounted-plate{top:74%!important}
 }
+
+/* NFSPEED COCKPIT REFINEMENT — larger wheel, circular dial markings, lower fingerprint */
+.nfs-steering-wheel{
+  width:clamp(220px,48vw,390px)!important;
+  height:clamp(220px,48vw,390px)!important;
+  bottom:-8%!important;
+  border-width:18px!important;
+  box-shadow:inset 0 0 0 3px #59616a,0 0 0 1px #202830,0 12px 28px #000!important;
+}
+.nfs-wheel-rim{border-width:6px!important}
+.nfs-gauge-face{width:84%!important;height:84%!important}
+.nfs-gauge-face b{position:absolute;top:24%;font-size:9px!important;letter-spacing:2px!important}
+.nfs-gauge-numbers{position:absolute;inset:0;color:#e8edf3;font:700 9px Orbitron,sans-serif;text-shadow:0 0 7px #ff3858}
+.nfs-gauge-numbers span{position:absolute;transform:translate(-50%,-50%)}
+.nfs-gauge-numbers.rpm span:nth-child(1){left:19%;top:61%}
+.nfs-gauge-numbers.rpm span:nth-child(2){left:23%;top:31%}
+.nfs-gauge-numbers.rpm span:nth-child(3){left:50%;top:17%}
+.nfs-gauge-numbers.rpm span:nth-child(4){left:77%;top:31%}
+.nfs-gauge-numbers.rpm span:nth-child(5){left:81%;top:61%}
+.nfs-gauge-numbers.speed span:nth-child(1){left:17%;top:60%}
+.nfs-gauge-numbers.speed span:nth-child(2){left:27%;top:26%}
+.nfs-gauge-numbers.speed span:nth-child(3){left:73%;top:26%}
+.nfs-gauge-numbers.speed span:nth-child(4){left:83%;top:60%}
+.nfs-gauge-face i{width:34%!important;transform:rotate(-48deg)!important}
+.nfs-fingerprint{margin-top:clamp(48px,9vh,88px)!important}
+.nfs-engine-button{
+  box-shadow:0 0 18px #ff244422,inset 0 1px 9px #fff2!important;
+}
+.nfs-engine-button.ready{animation:nfsReadyPulseClean 2s ease-in-out infinite!important}
+@keyframes nfsReadyPulseClean{50%{box-shadow:0 0 26px #ff244466,inset 0 1px 9px #fff2}}
+@media(max-width:650px){
+ .nfs-steering-wheel{width:clamp(205px,59vw,285px)!important;height:clamp(205px,59vw,285px)!important;bottom:-8%!important;border-width:14px!important}
+ .nfs-wheel-rim{border-width:5px!important}
+ .nfs-gauge-numbers{font-size:7px}
+ .nfs-fingerprint{margin-top:clamp(42px,8vh,68px)!important}
+}
+@media(max-height:680px){
+ .nfs-fingerprint{margin-top:28px!important}
+}
+
 </style>
 </head>
 <body>
@@ -456,8 +496,8 @@ body.light .mobile-dock .nav.active{color:#087ebc;background:#e3f5ff}
     <div class="nfs-cockpit-backdrop" aria-hidden="true">
       <div class="nfs-windshield"><div class="nfs-windshield-glow"></div></div>
       <div class="nfs-dash-top"><span></span><span></span><span></span></div>
-      <div class="nfs-gauge nfs-gauge-left"><div class="nfs-gauge-ticks"></div><div class="nfs-gauge-face"><b>RPM</b><strong>0  2  4  6  8</strong><i></i></div></div>
-      <div class="nfs-gauge nfs-gauge-right"><div class="nfs-gauge-ticks"></div><div class="nfs-gauge-face"><b>KM/H</b><strong>0  80  160  240</strong><i></i></div></div>
+      <div class="nfs-gauge nfs-gauge-left"><div class="nfs-gauge-ticks"></div><div class="nfs-gauge-face"><b>RPM</b><div class="nfs-gauge-numbers rpm"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div><i></i></div></div>
+      <div class="nfs-gauge nfs-gauge-right"><div class="nfs-gauge-ticks"></div><div class="nfs-gauge-face"><b>KM/H</b><div class="nfs-gauge-numbers speed"><span>0</span><span>80</span><span>160</span><span>240</span></div><i></i></div></div>
       <div class="nfs-center-stack">
         <div class="nfs-vent"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="nfs-screen"><span>NFSPEED</span><b>DRIVE MODE</b><small id="nfs-system-status">SYSTEM LOCKED</small></div>
