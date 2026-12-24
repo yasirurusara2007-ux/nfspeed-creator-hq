@@ -993,6 +993,27 @@ try {
   const skip=document.getElementById("nfs-skip");
   if(!screen||!arrival||!cockpit||!bumper||!plate||!fingerprint||!engine||!skip)return;
 
+  // Preload the BMW photo and fall back automatically if the primary image host fails.
+  const bmwPhotos=[
+    "https://bmw.scene7.com/is/image/BMW/DI23_000128470?hei=1707&wid=2560",
+    "https://img.autocarpro.in/autocarpro/IMG/945/55945/5-series-2.jpg"
+  ];
+  const carBody=bumper.querySelector(".nfs-bumper-body");
+  let photoIndex=0;
+  function loadArrivalPhoto(){
+    if(!carBody||photoIndex>=bmwPhotos.length)return;
+    const candidate=bmwPhotos[photoIndex++];
+    const probe=new Image();
+    probe.onload=()=>{carBody.style.backgroundImage='url("'+candidate+'")';};
+    probe.onerror=loadArrivalPhoto;
+    probe.src=candidate;
+  }
+  loadArrivalPhoto();
+  const cockpitArt=cockpit.querySelector(".nfs-cockpit-art");
+  if(cockpitArt){
+    cockpitArt.onerror=()=>{cockpitArt.onerror=null;cockpitArt.src="https://raw.githubusercontent.com/yasirurusara2007-ux/nfspeed-creator-hq/main/assets/nfspeed-cockpit-v4.webp";};
+  }
+
   const SESSION_KEY="nfspeed_startup_v2_1_done";
   let lightStep=0,unlocked=false,ignitionStarted=false;
   function finishStartup(){
